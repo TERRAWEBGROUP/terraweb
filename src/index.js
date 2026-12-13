@@ -8,6 +8,9 @@ import reportWebVitals from "./reportWebVitals";
 import { store } from "./redux/store";
 import { Provider } from "react-redux";
 
+// Loaded after App so the polish overrides win over legacy page styles.
+import "./polish.css";
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
