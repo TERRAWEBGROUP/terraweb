@@ -61,6 +61,12 @@ export default function UserDashboardHeader(props) {
       </i>
 
       <ul className="usernavbar_sub-menu">
+        <li className="nav-link">
+          <label onClick={() => navigate("/modules")}>
+            <i className="fas fa-layer-group"></i>
+            <span className="ml2">Operations</span>
+          </label>
+        </li>
         <li className="nav-link" onClick={() => navigate("/messages")}>
           <label>
             <i className="fas fa-solid fa-comment-dots"></i>

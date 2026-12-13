@@ -1,0 +1,168 @@
+/* Logged-in dashboard sidebar */
+.tw-sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  width: 236px;
+  display: none;
+  flex-direction: column;
+  padding: 18px 12px 16px;
+  background: #ffffff;
+  border-right: 1px solid #e9eef4;
+  box-shadow: 8px 0 24px rgba(15, 39, 66, 0.04);
+  overflow-y: auto;
+  z-index: 90;
+}
+
+.tw-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.tw-side-brand-mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #fc9c1c;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: grid;
+  place-items: center;
+}
+
+.tw-side-brand-text strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.1;
+  color: #0f2742;
+}
+
+.tw-side-brand-text small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8695a6;
+}
+
+.tw-side-group {
+  margin: 12px 0 2px;
+}
+
+.tw-side-label {
+  display: block;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9aa9b8;
+}
+
+.tw-side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #32485e;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tw-side-link i {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #7d90a5;
+  transition: color 0.15s ease;
+}
+
+.tw-side-link:hover {
+  background: #f4f7fa;
+  color: #0f2742;
+}
+
+.tw-side-link.is-active {
+  background: #fff3e0;
+  color: #c96a00;
+}
+
+.tw-side-link.is-active i {
+  color: #fc9c1c;
+}
+
+.tw-side-link:focus-visible {
+  outline: 2px solid #fc9c1c;
+  outline-offset: 2px;
+}
+
+.tw-side-badge {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #ffe8cc;
+  color: #b45f00;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tw-side-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f6;
+}
+
+.tw-side-logout {
+  color: #b42318;
+}
+
+.tw-side-logout i {
+  color: #d92d20;
+}
+
+.tw-side-logout:hover {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+@media only screen and (min-width: 1001px) {
+  .tw-sidebar {
+    display: flex;
+  }
+
+  /* Move the page content and footer clear of the fixed sidebar. Using
+     width:auto keeps the full-width sections from overflowing once their
+     left margin is added. */
+  body.tw-has-sidebar .Ap > section {
+    width: auto;
+    margin-left: 236px;
+  }
+
+  body.tw-has-sidebar .Ap > footer {
+    width: auto;
+    margin-left: 236px;
+  }
+}

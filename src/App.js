@@ -87,6 +87,9 @@ import TerrawebAdminNavModal from "./components/topHeader/TerrawebAdminNavModal"
 //FieldAdmin nav modal
 import FieldAdminNavModal from "./components/topHeader/FieldAdminNavModal";
 
+//sidebar menu shown on every dashboard after sign-in
+import DashboardSidebar from "./components/topHeader/DashboardSidebar";
+
 //records populated in calender view
 import RecordsCalender from "./components/user/recordsCalender/RecordsCalender";
 import TwRecords from "./components/twAdmin/twRecords/TwRecords";
@@ -281,6 +284,7 @@ function App() {
             />
 
             <TerrawebAdminNavModal toggleModal={toggleModal} isOpen={isOpen} />
+            <DashboardSidebar role="twAdmin" />
 
             <Routes>
               <Route
@@ -430,6 +434,7 @@ function App() {
             <AdminDashboardHeader toggleModal={toggleModal} isOpen={isOpen} />
 
             <AdminNavModal toggleModal={toggleModal} isOpen={isOpen} />
+            <DashboardSidebar role="admin" />
 
 
             <Routes>
@@ -565,6 +570,7 @@ function App() {
           <ClerkDashboardHeader toggleModal={toggleModal} isOpen={isOpen} />
 
           <ClerkNavModal toggleModal={toggleModal} isOpen={isOpen} />
+          <DashboardSidebar role="clerk" />
 
 
           <Routes>
@@ -686,6 +692,7 @@ function App() {
             <UserDashboardHeader toggleModal={toggleModal} isOpen={isOpen} />
 
             <UserNavModal toggleModal={toggleModal} isOpen={isOpen} />
+            <DashboardSidebar role="user" />
 
             <Routes>
               <Route
