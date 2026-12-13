@@ -93,7 +93,15 @@ function Login() {
             dispatch(loadUser(user));
 
             // navigate("/users");
-            window.location.pathname = "/";
+
+            if (user.sessioniduser) {
+              window.location.pathname = "/records";
+            }
+
+            if (user.sessionidadmin) {
+              window.location.pathname = "/records";
+            }
+
             setFlag(1);
           } else {
             setFlag(2);
@@ -153,7 +161,7 @@ function Login() {
         ) : null}
         <div className="d-flex w-100">
           <div className="login__btns ">
-            <button className="btn btn-orange sign_in ">
+            <button className="btn btn-orange f3 sign_in "  onClick={onSubmitSignin}>
               <label
                 href="login.html"
                 className="link-orange"
@@ -162,13 +170,13 @@ function Login() {
                 Sign In
               </label>
             </button>
-            <button className="btn btn-white">
+            <button className="btn btn-white f3" onClick={() => navigate("/forgotPass")} >
               <label onClick={() => navigate("/forgotPass")} className="f3 ">
                 Forgot password?
               </label>
             </button>
 
-            <button className="btn btn-white">
+            <button className="btn btn-white f3" onClick={() => navigate("/register")}>
               <label
                 onClick={() => navigate("/register")}
                 className="link-white"

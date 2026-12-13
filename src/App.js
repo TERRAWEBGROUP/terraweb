@@ -4,14 +4,18 @@ import Cookies from "js-cookie";
 
 // import "tachyons";
 
+import "./myapp.css"
+
 //fro spinners css
-// import "react-loader-spinner/dist/loader/css/react-spinner-loader.css";
+
 
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 import Register from "./components/register/Register";
 
 import RegisterAdmin from "./components/register/RegisterAdmin";
+
+import RegisterTWAdmin from "./components/register/RegisterTWAdmin";
 
 import Login from "./components/login/Login";
 import ForgotPass from "./components/login/ForgotPass";
@@ -22,9 +26,15 @@ import Home from "./components/home/Home";
 
 //footer and headers
 import Footer from "./components/topHeader/Footer";
+import ClerkDashboardHeader from "./components/topHeader/ClerkDashboardHeader";
 import AdminDashboardHeader from "./components/topHeader/AdminDashboardHeader";
 import TerrawebAdminDashboardHeader from "./components/topHeader/TerrawebAdminDashboardHeader";
 import FieldAdminDashboardHeader from "./components/topHeader/FieldAdminDashboardHeader";
+
+//clerk users
+import ClerkUsers from "./components/clerk/users/ClerkUsers";
+import ClerkRecords from "./components/clerk/records/Records";
+
 
 //users
 import Users from "./components/admin/users/Users";
@@ -37,10 +47,21 @@ import Messages from "./components/admin/messages/Messages";
 //records
 import Records from "./components/admin/records/Records";
 import NewRecord from "./components/admin/records/NewRecord";
-import Summary from "./components/admin/records/Summary";
+import RecordsSummaryPage from "./components/admin/records/summary/RecordsSummaryPage";
+import UserRecordsSummaryPage from "./components/user/summary/RecordsSummaryPage";
+
+
+//companies
+import AddCompaniesPage from "./components/twAdmin/companies/AddCompaniesPage";
 
 //profile
 import AdminProfile from "./components/admin/profile/AdminProfile";
+import ClerkProfile from "./components/clerk/profile/ClerkProfile";
+import UserProfile from "./components/user/profile/UserProfile";
+import TWProfile from "./components/twAdmin/profile/TWProfile";
+
+//operations modules (HR, stores & warehouse, dispatch)
+import ModulePortal from "./components/modules/ModulePortal";
 
 //nav bar modal
 import LoginNavModal from "./components/topHeader/LoginNavModal";
@@ -57,6 +78,9 @@ import UserNavModal from "./components/topHeader/UserNavModal";
 //Admin nav modal
 import AdminNavModal from "./components/topHeader/AdminNavModal";
 
+// clerk nav modal
+import ClerkNavModal from "./components/topHeader/ClerkNavModal";
+
 //m admin nav modal
 import TerrawebAdminNavModal from "./components/topHeader/TerrawebAdminNavModal";
 
@@ -68,15 +92,14 @@ import RecordsCalender from "./components/user/recordsCalender/RecordsCalender";
 import TwRecords from "./components/twAdmin/twRecords/TwRecords";
 import TwUsers from "./components/twAdmin/twUsers/TwUsers";
 
+//a printable receipt make sure to move it to the records route that needs it
+import MainPrint from "./components/admin/receipts/MainPrint";
+import ContactUs from "./components/contactus/Contactus";
+
+import AboutUs from "./components/aboutus/About";
+import Services from "./components/services/Services";
+
 // import MyAccount from "./components/myAccount/MyAccount";
-
-// import MainAppCounter from "./components/counter/MainAppCounter";
-
-// import "../node_modules/@syncfusion/ej2-base/styles/material.css";
-// import "../node_modules/@syncfusion/ej2-buttons/styles/material.css";
-// import "../node_modules/@syncfusion/ej2-react-calendars/styles/material.css";
-
-// import { useSelector, useDispatch } from "react-redux";
 
 function App() {
   //login variable that determines if admin or normal user and if signed in
@@ -84,7 +107,7 @@ function App() {
 
   let isSignedIn = false;
   let isAdmin = false;
-  let isFieldAdmin = false;
+  let isClerk = false;
   let isUser = false;
   let isTwAdmin = false;
 
@@ -97,64 +120,64 @@ function App() {
   let sessiontype = "";
   sessiontype = Cookies.get("sessiontype");
 
-  try {
-    if (userCookie.length >= 8 && sessiontype === "farmer") {
-      let isTwAdmin = false;
+  // try {
+  //   if (userCookie.length >= 8 && sessiontype === "farmer") {
+  //     let isTwAdmin = false;
 
+  //     isAdmin = false;
+  //     isUser = true;
+  //     isClerk = false;
+  //     loginStatus = "isUser";
+  //   } else if (adminCookie.length >= 8 && sessiontype === "admin") {
+  //     let isTwAdmin = false;
+
+  //     isAdmin = true;
+  //     isUser = false;
+  //     isClerk = false;
+  //     loginStatus = "isAdmin";
+  //   } else if (adminCookie.length >= 8 && sessiontype === "Clerk") {
+  //     let isTwAdmin = false;
+
+  //     isAdmin = false;
+  //     isUser = false;
+  //     isClerk = true;
+  //     loginStatus = "isClerk";
+  //   } else if (adminCookie.length >= 8 && sessiontype === "twAdmin") {
+  //     let isTwAdmin = true;
+
+  //     isAdmin = false;
+  //     isUser = false;
+  //     isClerk = false;
+  //     loginStatus = "twAdmin";
+  //   } else {
+  //     isAdmin = false;
+  //     isUser = false;
+  //     isClerk = false;
+  //     loginStatus = "";
+  //   }
+  // } catch (error) { }
+
+  try {
+    if (sessiontype === "farmer"||sessiontype==="Farmer") {
+      isTwAdmin = false;
       isAdmin = false;
       isUser = true;
-      isFieldAdmin = false;
+      isClerk = false;
       loginStatus = "isUser";
-    } else if (adminCookie.length >= 8 && sessiontype === "admin") {
-      let isTwAdmin = false;
+    } else if (sessiontype === "Clerk") {
+      isTwAdmin = false;
+
+      isAdmin = false;
+      isUser = false;
+      isClerk = true;
+      loginStatus = "isClerk";
+    } else if (sessiontype === "Admin") {
+      isTwAdmin = false;
 
       isAdmin = true;
       isUser = false;
-      isFieldAdmin = false;
-      loginStatus = "isAdmin";
-    } else if (adminCookie.length >= 8 && sessiontype === "fieldAdmin") {
-      let isTwAdmin = false;
 
-      isAdmin = false;
-      isUser = false;
-      isFieldAdmin = true;
-      loginStatus = "isFieldAdmin";
-    } else if (adminCookie.length >= 8 && sessiontype === "twAdmin") {
-      let isTwAdmin = true;
-
-      isAdmin = false;
-      isUser = false;
-      isFieldAdmin = false;
-      loginStatus = "twAdmin";
-    } else {
-      isAdmin = false;
-      isUser = false;
-      isFieldAdmin = false;
-      loginStatus = "";
-    }
-  } catch (error) {}
-
-  try {
-    if (sessiontype === "farmer") {
-      isTwAdmin = false;
-      isAdmin = false;
-      isUser = true;
-      isFieldAdmin = false;
-      loginStatus = "isUser";
-    } else if (sessiontype === "fieldAdmin") {
-      isTwAdmin = false;
-
-      isAdmin = false;
-      isUser = false;
-      isFieldAdmin = true;
-      loginStatus = "isFieldAdmin";
-    } else if (sessiontype === "admin") {
-      isTwAdmin = false;
-
-      isAdmin = true;
-      isUser = false;
-
-      isFieldAdmin = false;
+      isClerk = false;
       loginStatus = "isAdmin";
     } else if (sessiontype === "twAdmin") {
       isTwAdmin = true;
@@ -162,16 +185,16 @@ function App() {
       isAdmin = false;
       isUser = false;
 
-      isFieldAdmin = false;
+      isClerk = false;
       loginStatus = "isTwAdmin";
     } else {
       isTwAdmin = false;
       isAdmin = false;
       isUser = false;
-      isFieldAdmin = false;
+      isClerk = false;
       loginStatus = "";
     }
-  } catch (error) {}
+  } catch (error) { }
 
   //scrollto element
   let textInput = null;
@@ -259,27 +282,27 @@ function App() {
 
             <TerrawebAdminNavModal toggleModal={toggleModal} isOpen={isOpen} />
 
-            {/* <div class="main__top-bar">
-              <div class="main__top-bar--balance">
-                <span> Ready to update data for 22 April</span>
-              </div>
-              <div class="main__top-bar--user">
-                <p class="user">
-                  {" "}
-                  Welcome back, <span class="user-name">User Admin 1</span>
-                </p>
-                <image
-                  src="img/user-6.jpg"
-                  alt="user image"
-                  class="user-image"
-                />
-                <a href="index.html" class="user-link">
-                  Log out
-                </a>
-              </div>
-            </div> */}
             <Routes>
+              <Route
+                exact
+                path="/mainPrint"
+                element={
+                  <section className="coolbg pa1 pa1-m">
+                    <MainPrint />
+                  </section>
+                }
+              ></Route>
               <Route exact path="/home" element={<Homepage />}></Route>
+              <Route
+                exact
+                path="/companies"
+                element={
+                  <section className="coolbg pa1 pa1-m">
+                    <AddCompaniesPage />
+                  </section>
+                }
+              ></Route>
+
 
               <Route
                 exact
@@ -322,8 +345,8 @@ function App() {
                 exact
                 path="/records/summary"
                 element={
-                  <section className="coolbg pa1 pa1-m">
-                    <Summary />
+                  <section className="coolbg pa1 pa1-m mt5">
+                    <RecordsSummaryPage />
                   </section>
                 }
               ></Route>
@@ -347,10 +370,28 @@ function App() {
               ></Route>
               <Route
                 exact
+                path="/modules"
+                element={
+                  <section className="coolbg pa1 pa1-m w-100-l">
+                    <ModulePortal />
+                  </section>
+                }
+              ></Route>
+              <Route
+                exact
+                path="/contactus"
+                element={
+                  <section className="coobg pa1 pa1-m ">
+                    <ContactUs />
+                  </section>
+                }
+              ></Route>
+              <Route
+                exact
                 path="/profile"
                 element={
                   <section className="coobg pa1 pa1-m">
-                    <AdminProfile />
+                    <TWProfile />
                   </section>
                 }
               ></Route>
@@ -359,7 +400,7 @@ function App() {
                 path="*"
                 element={
                   <section className=" center">
-                    <Home
+                    <Homepage
                       setAboutTerraweb={setAboutTerraweb}
                       setBlog={setBlog}
                       setServices={setServices}
@@ -380,7 +421,7 @@ function App() {
           </div>
         </Router>
       );
-    case "isFieldAdmin":
+
     case "isAdmin":
       return (
         <Router>
@@ -390,27 +431,19 @@ function App() {
 
             <AdminNavModal toggleModal={toggleModal} isOpen={isOpen} />
 
-            {/* <div class="main__top-bar">
-              <div class="main__top-bar--balance">
-                <span> Ready to update data for 22 April</span>
-              </div>
-              <div class="main__top-bar--user">
-                <p class="user">
-                  {" "}
-                  Welcome back, <span class="user-name">User Admin 1</span>
-                </p>
-                <image
-                  src="img/user-6.jpg"
-                  alt="user image"
-                  class="user-image"
-                />
-                <a href="index.html" class="user-link">
-                  Log out
-                </a>
-              </div>
-            </div> */}
+
             <Routes>
-              <Route exact path="/home" element={<Homepage />}></Route>
+
+
+              <Route
+                exact
+                path="/users"
+                element={
+                  <section className="coolbg pa1 pa1-m">
+                    <Users />
+                  </section>
+                }
+              ></Route>
 
               <Route
                 exact
@@ -430,15 +463,7 @@ function App() {
                   </section>
                 }
               ></Route>
-              <Route
-                exact
-                path="/users"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <Users />
-                  </section>
-                }
-              ></Route>
+
               {/* <Route exact path="/messages" element={<Messages />}></Route> */}
               <Route
                 exact
@@ -454,7 +479,7 @@ function App() {
                 path="/records/summary"
                 element={
                   <section className="coolbg pa1 pa1-m">
-                    <Summary />
+                    <RecordsSummaryPage />
                   </section>
                 }
               ></Route>
@@ -463,7 +488,7 @@ function App() {
                 path="/dailyrecords"
                 element={
                   <section className="coolbg pa1 pa1-m w-100-l">
-                    <Records />
+                    <Records loginStatus={loginStatus} />
                   </section>
                 }
               ></Route>
@@ -472,7 +497,17 @@ function App() {
                 path="/records"
                 element={
                   <section className="coolbg pa1 pa1-m w-100-l">
-                    <Records />
+                    <Records loginStatus={loginStatus} />
+
+                  </section>
+                }
+              ></Route>
+              <Route
+                exact
+                path="/modules"
+                element={
+                  <section className="coolbg pa1 pa1-m w-100-l">
+                    <ModulePortal />
                   </section>
                 }
               ></Route>
@@ -487,143 +522,21 @@ function App() {
               ></Route>
               <Route
                 exact
-                path="*"
+                path="/contactus"
                 element={
-                  <section className=" center">
-                    <Home
-                      setAboutTerraweb={setAboutTerraweb}
-                      setBlog={setBlog}
-                      setServices={setServices}
-                      setTerms={setTerms}
-                    />
+                  <section className="coobg pa1 pa1-m ">
+                    <ContactUs />
                   </section>
                 }
               ></Route>
-            </Routes>
-            <Footer
-              executeScroll={executeScroll}
-              executeScroll2={executeScroll2}
-              executeScroll3={executeScroll3}
-              executeScroll4={executeScroll4}
-              executeScroll5={executeScroll5}
-              executeScroll6={executeScroll6}
-            />
-          </div>
-        </Router>
-      );
-    case "isFieldAdmin":
-      return (
-        <Router>
-          <div className="Ap    ">
-            {/* <AdminDashboardHeader /> */}
-            <FieldAdminDashboardHeader
-              toggleModal={toggleModal}
-              isOpen={isOpen}
-            />
-
-            <AdminNavModal toggleModal={toggleModal} isOpen={isOpen} />
-
-            {/* <div class="main__top-bar">
-              <div class="main__top-bar--balance">
-                <span> Ready to update data for 22 April</span>
-              </div>
-              <div class="main__top-bar--user">
-                <p class="user">
-                  {" "}
-                  Welcome back, <span class="user-name">User Admin 1</span>
-                </p>
-                <image
-                  src="img/user-6.jpg"
-                  alt="user image"
-                  class="user-image"
-                />
-                <a href="index.html" class="user-link">
-                  Log out
-                </a>
-              </div>
-            </div> */}
-            <Routes>
               <Route exact path="/home" element={<Homepage />}></Route>
 
               <Route
                 exact
-                path="/users/newuser"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <NewUser />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
-                path="/users/deleteuser"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <DeleteUser />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
-                path="/users"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <Users />
-                  </section>
-                }
-              ></Route>
-              {/* <Route exact path="/messages" element={<Messages />}></Route> */}
-              <Route
-                exact
-                path="/records/newrecord"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <NewRecord />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
-                path="/records/summary"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <Summary />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
-                path="/dailyrecords"
-                element={
-                  <section className="coolbg pa1 pa1-m w-100-l">
-                    <Records />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
-                path="/records"
-                element={
-                  <section className="coolbg pa1 pa1-m w-100-l">
-                    <Records />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
-                path="/profile"
-                element={
-                  <section className="coolbg pa1 pa1-m">
-                    <AdminProfile />
-                  </section>
-                }
-              ></Route>
-              <Route
-                exact
                 path="*"
                 element={
                   <section className=" center">
-                    <Home
+                    <Homepage
                       setAboutTerraweb={setAboutTerraweb}
                       setBlog={setBlog}
                       setServices={setServices}
@@ -644,6 +557,127 @@ function App() {
           </div>
         </Router>
       );
+    case "isClerk":
+      return(
+         <Router>
+        <div className="Ap    ">
+          {/* <AdminDashboardHeader /> */}
+          <ClerkDashboardHeader toggleModal={toggleModal} isOpen={isOpen} />
+
+          <ClerkNavModal toggleModal={toggleModal} isOpen={isOpen} />
+
+
+          <Routes>
+
+
+            <Route
+              exact
+              path="/users"
+              element={
+                <section className="coolbg pa1 pa1-m">
+                  {/* <ClerkUsers loginStatus={loginStatus} /> */}
+                  <ClerkRecords />
+
+                </section>
+              }
+            ></Route>
+
+
+            {/* <Route exact path="/messages" element={<Messages />}></Route> */}
+            <Route
+              exact
+              path="/records/newrecord"
+              element={
+                <section className="coolbg pa1 pa1-m">
+                  <ClerkRecords />
+                </section>
+              }
+            ></Route>
+            <Route
+              exact
+              path="/records/summary"
+              element={
+                <section className="coolbg pa1 pa1-m">
+                  <RecordsSummaryPage />
+                </section>
+              }
+            ></Route>
+            <Route
+              exact
+              path="/dailyrecords"
+              element={
+                <section className="coolbg pa1 pa1-m w-100-l">
+                  <ClerkRecords loginStatus={loginStatus} />
+
+                </section>
+              }
+            ></Route>
+            <Route
+              exact
+              path="/records"
+              element={
+                <section className="coolbg pa1 pa1-m w-100-l">
+                  <ClerkRecords loginStatus={loginStatus} />
+
+                </section>
+              }
+            ></Route>
+            <Route
+              exact
+              path="/modules"
+              element={
+                <section className="coolbg pa1 pa1-m w-100-l">
+                  <ModulePortal />
+                </section>
+              }
+            ></Route>
+            <Route
+              exact
+              path="/profile"
+              element={
+                <section className="coobg pa1 pa1-m ">
+                  <ClerkProfile />
+                </section>
+              }
+            ></Route>
+            <Route
+              exact
+              path="/contactus"
+              element={
+                <section className="coobg pa1 pa1-m ">
+                  <ContactUs />
+                </section>
+              }
+            ></Route>
+            <Route exact path="/home" element={<Homepage />}></Route>
+
+            <Route
+              exact
+              path="*"
+              element={
+                <section className=" center">
+                  <Homepage
+                    setAboutTerraweb={setAboutTerraweb}
+                    setBlog={setBlog}
+                    setServices={setServices}
+                    setTerms={setTerms}
+                  />
+                </section>
+              }
+            ></Route>
+          </Routes>
+          <Footer
+            executeScroll={executeScroll}
+            executeScroll2={executeScroll2}
+            executeScroll3={executeScroll3}
+            executeScroll4={executeScroll4}
+            executeScroll5={executeScroll5}
+            executeScroll6={executeScroll6}
+          />
+        </div>
+      </Router>
+      )
+     
     case "isUser":
       return (
         <Router>
@@ -654,8 +688,6 @@ function App() {
             <UserNavModal toggleModal={toggleModal} isOpen={isOpen} />
 
             <Routes>
-              <Route exact path="/home" element={<Home />}></Route>
-
               <Route
                 exact
                 path="/records"
@@ -665,12 +697,13 @@ function App() {
                   </section>
                 }
               ></Route>
+              
               <Route
                 exact
                 path="/records/summary"
                 element={
                   <section className="coolbg pa1-m pa1">
-                    <RecordsCalender />
+                    <UserRecordsSummaryPage />
                   </section>
                 }
               ></Route>
@@ -685,19 +718,39 @@ function App() {
               ></Route>
               <Route
                 exact
-                path="/profile"
+                path="/modules"
                 element={
                   <section className="coolbg pa1-m pa1">
-                    <AdminProfile />
+                    <ModulePortal />
                   </section>
                 }
               ></Route>
               <Route
                 exact
+                path="/profile"
+                element={
+                  <section className="coolbg pa1-m pa1">
+                    <UserProfile />
+                  </section>
+                }
+              ></Route>
+              <Route
+                exact
+                path="/contactus"
+                element={
+                  <section className="coobg pa1 pa1-m ">
+                    <ContactUs />
+                  </section>
+                }
+              ></Route>
+              <Route exact path="/home" element={<Homepage />}></Route>
+
+              <Route
+                exact
                 path="*"
                 element={
                   <section className=" center">
-                    <Home
+                    <Homepage
                       setAboutTerraweb={setAboutTerraweb}
                       setBlog={setBlog}
                       setServices={setServices}
@@ -729,6 +782,25 @@ function App() {
             <LoginNavModal toggleModal={toggleModal} isOpen={isOpen} />
 
             <Routes>
+
+              <Route
+                exact
+                path="/about-us"
+                element={
+                  <section className="coolbg pa1-m pa1">
+                    <AboutUs />
+                  </section>
+                }
+              ></Route>
+              <Route
+                exact
+                path="/services"
+                element={
+                  <section className="coolbg pa1-m pa1">
+                    <Services />
+                  </section>
+                }
+              ></Route>
               <Route
                 exact
                 path="/registerAdmin"
@@ -738,14 +810,32 @@ function App() {
                   </section>
                 }
               ></Route>
+              <Route
+                exact
+                path="/registerTWAdmin"
+                element={
+                  <section className="coolbg pa1-m pa1">
+                    <RegisterTWAdmin />
+                  </section>
+                }
+              ></Route>
+              <Route
+                exact
+                path="/contactus"
+                element={
+                  <section className="coobg pa1 pa1-m ">
+                    <ContactUs />
+                  </section>
+                }
+              ></Route>
 
               <Route
                 exact
                 path="/login"
                 element={
-                  <section className="coolbg pa1-m pa1">
+                  <div className="mylogindiv coolb pa1-m pa1">
                     <Login />
-                  </section>
+                  </div>
                 }
               ></Route>
               <Route
@@ -779,7 +869,7 @@ function App() {
                 exact
                 path="*"
                 element={
-                  <Homepage
+                  <Home
                     setAboutTerraweb={setAboutTerraweb}
                     setBlog={setBlog}
                     setServices={setServices}

@@ -39,6 +39,11 @@ export default function FieldAdminNavModal(props) {
     navigate("/messages");
     props.toggleModal();
   };
+  const navigateContactus = () => {
+    // window.location.pathname = "/profile";
+    navigate("/contactus");
+    props.toggleModal();
+  };
   const navigateProfile = () => {
     // window.location.pathname = "/profile";
     navigate("/profile");
@@ -108,6 +113,12 @@ export default function FieldAdminNavModal(props) {
             <label>
               <i className="fas fa-solid fa-comment-dots"></i>
               <span className="ml2">Messages</span>
+            </label>
+          </li>
+          <li onClick={navigateContactus} className="modal-link">
+            <label>
+              <i className="fas fa-envelope"></i>
+              <span className="ml2">Contact Us</span>
             </label>
           </li>
           <li onClick={navigateProfile} className="modal-link">

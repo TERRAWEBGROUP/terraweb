@@ -1,130 +1,149 @@
-
 .Logo{
 height: 5rem;
 margin-top: 0;
 }
-
 .modal_logo{
-
 display: flex;
 justify-content: center;
 align-items: center;
 }
-
 .mymodal {
     position: fixed;
     top: 13%;
-    /* left: 50%; */
-    /* right: 0; */
+    left: 0;
+    right: 0;
     width: 100%;
     height: 80%;
 
-    /* transform: translate(50%, 50%); */
-  
+    /* FIX: width:100% + padding with the default content-box model adds
+       the padding ON TOP of 100% width, overflowing the viewport
+       horizontally - this is almost certainly the sideways-scroll bug.
+       border-box makes padding count INSIDE the 100%. */
+    box-sizing: border-box;
+
     border: 1px solid #ccc;
     background: #fff;
-    /* overflow: auto; */
+
+    /* FIX: was commented out. Without this, menu content taller than
+       80% of the viewport height (short/landscape phones) gets clipped
+       with no way to reach it. */
+    overflow-y: auto;
+
     border-radius: 4px;
     outline: none;
     padding: 20px;
     z-index: 400;
   }
-  
-  
-  .myoverlay {
-    transform: translate(0, -10%);
 
+
+  .myoverlay {
+    /* FIX: this shifted the overlay up by 10% of its own height even
+       though top/right/bottom/left are all already 0 - since the
+       overlay's height IS the viewport height, that left the bottom
+       ~10% of every screen uncovered by the dark backdrop. Removed;
+       if this was intentional for some visual reason, let me know and
+       we can reintroduce it deliberately with a fixed pixel offset
+       instead of a percentage (which gets worse on shorter screens).
+    */
+    /* transform: translate(0, -10%); */
     top: 0!important;
     right: 0!important;
     bottom: 0!important;
     left: 0!important;
      position: fixed;
      z-index: 300!important;
-     /* background-color: rgba(30,41,59,.3)!important; */
+    background-color: rgba(0, 0, 0, 0.75);
 
-    /* 
-    top: 15%;
-    left: 50%;
-    right: 25%;
-    width: 40%;
-    bottom: 20%;
-    padding: 20px; */
-    background-color: rgba(0, 0, 0, 0.75); 
-   
   }
-
   .ReactModal__Overlay {
     opacity: 1;
     transition: opacity 580ms ease-in-out;
   }
-  
+
   .ReactModal__Overlay--after-open {
     opacity: 1;
   }
-  
+
   .ReactModal__Overlay--before-close {
     opacity: 0;
   }
-
   /* modal items cosmetics
  */
-
  .modal_menu label {
-  
+
   text-decoration: none;
   font-weight: 600;
-  font-size: 20px;
-  
+  font-size: 14px;
+
 text-decoration: none;
-/* height: 100%; */
 display: flex;
 align-items: center;
 padding: 5px 0.5rem;
 color: #fc9c1c;
 text-decoration: none;
 text-transform: uppercase;
-/* font-size: 2.4rem;
-font-weight: 800; */
-
 transition: all .4s;
-
-
 }
 .modal_sub-menu label {
-   
-  font-weight: 600;
-  font-size: 20px;
-  
-text-decoration: none;
-/* height: 100%; */
-/* display: flex; */
 
+  font-weight: 600;
+  font-size: 14px;
+
+text-decoration: none;
 display: flex;
 align-items: center;
-
 padding: 5px 0.5rem;
 color: #fc9c1c;
 text-decoration: none;
 text-transform: uppercase;
-/* font-size: 2.4rem;
-font-weight: 800; */
-
 transition: all .4s;
-
 }
 .modal-link{
-  
+
   padding: 0 2rem;
   list-style: none;
   height: 100%;
   display: flex;
   align-items: center;
 }
-
-
 .caret  {
-  
+
 display: flex;
-/* flex-direction: column; */
-  
+
+}
+
+/* =====================================================================
+   Responsive: small screens
+   The floating 80%-height card looks cramped on a narrow phone, so on
+   small screens the modal goes edge-to-edge instead - a full-screen nav
+   menu, which is the more standard pattern for mobile navigation anyway.
+   Adjust/remove this block if you'd rather keep the floating-card look
+   at every size and just want the overflow/box-sizing bugs fixed.
+   ===================================================================== */
+@media screen and (max-width: 600px) {
+  .mymodal {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    padding: 16px;
+  }
+
+  .Logo {
+    height: 3.5rem;
+  }
+
+  .modal-link {
+    padding: 0 1rem;
+  }
+
+  .modal_menu label,
+  .modal_sub-menu label {
+    font-size: 13px;
+    padding: 6px 0.5rem;
+  }
 }

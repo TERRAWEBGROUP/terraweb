@@ -34,7 +34,12 @@ export default function LoginNavModal(props) {
   };
   const navigateAbout = () => {
     // window.location.pathname = "/about";
-    navigate("/about");
+    navigate("/about-us");
+    props.toggleModal();
+  };
+  const navigateContactus = () => {
+    // window.location.pathname = "/about";
+    navigate("/contactus");
     props.toggleModal();
   };
   const navigateLogin = (e) => {
@@ -109,6 +114,12 @@ export default function LoginNavModal(props) {
             <label>
               <i className="fas fa-solid fa-info-circle"></i>
               <span className="ml2">About</span>
+            </label>
+          </li>
+          <li onClick={navigateContactus} className="modal-link">
+            <label>
+              <i className="fas fa-solid fa-phone"></i>
+              <span className="ml2">Contact Us</span>
             </label>
           </li>
           <li onClick={navigateLogin} className="modal-link">

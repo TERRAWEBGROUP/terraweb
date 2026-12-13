@@ -4,43 +4,14 @@
   gap: 10px;
   padding: 1rem;
   overflow: auto;
-  background-color: #fc9c1c;
+  /* background-color: #fc9c1c; */
+  background-color: #ffffff;
   max-width: 95%;
 
 
 }
 
-.info{
-  display: flex;
-  flex-direction: column;
-}
-@media screen and (max-width:900px){
-  .login {
-    display: block;
-    justify-content: center;
-       position: relative;
-      margin-left: auto;
-      margin-right: auto;
-      
-       width: 90%;
-       /* transform: translate(-50%, -50%); */
-       backdrop-filter: blur(1px); }
-       .login__inputpass {
-        width: 120%;
-        border: none;
-        border-bottom: 2px solid #ffd6b1;
-        font-family: roboto;
-        padding-top: 2rem;
-      font-size: small; }
-    
-}
-.username__input {
-  width: auto;
-  border: none;
-  border-bottom: 2px solid #ffd6b1;
-  font-family: roboto;
-  padding-top: 2rem;
-font-size: medium; }
+
 
 @media only screen and (max-width: 600px) {
   .app-container {
@@ -52,19 +23,29 @@ font-size: medium; }
 table {
   border-collapse: collapse;
   width: 100%;
+  /* border-color: #fc9c1c; */
 }
 
 th,
 td {
-  border: 1px solid #000000;
+  border: 1px solid #fc9c1c;
   text-align: left;
   padding: 8px;
-  font-size: 32px;
+  font-size: 12px;
   
 }
 
+.th {
+  /* background-color: rgb(254, 254, 254); */
+  border: 1px solid #fc9c1c;
+  border-color: #fc9c1c;
+
+
+  
+}
 th {
   background-color: rgb(254, 254, 254);
+  
 }
 
 td {
@@ -77,7 +58,7 @@ form {
   overflow: auto;
   
 }
-input{
+/* input{
   width: fit-content;
   margin-right: 15px;
   width: auto;
@@ -87,9 +68,10 @@ input{
   padding: 5px;
   text-align: center;
 font-weight: 11;
-font-size: medium;
+font-size: 1.5rem;
+color: #000000;
 
-}
+} */
 
 form td:last-child {
   display: flex;
@@ -97,5 +79,221 @@ form td:last-child {
 }
 
 form * {
-  font-size: 15px;
+  font-size: 11px;
 }
+
+.records-table {
+  min-width: 1400px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+/* --- Added for responsive control bar (search + pagination) --- */
+.controlContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1rem;
+}
+
+/* .searchInput {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 12px;
+  font-size: 2rem;
+
+  color: #d40808;
+  color-scheme: rgb(255, 255, 255);
+  border: 1px solid #2b2828;
+  border-radius: 6px;
+  outline: none;
+} */
+.searchInput {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 12px;
+  font-size: 4rem;
+  color: #000000;
+  color-scheme: light;
+  border: 1px solid #2b2828;
+  border-radius: 6px;
+  outline: none;
+}
+.searchInput::placeholder {
+  color: #000000;
+  font-size: 1.5rem;
+}
+
+.searchInput:focus {
+  border-color: #ff8c00;
+}
+
+.recordsdiv {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+@media screen and (max-width: 700px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 2rem;
+  text-align: left;
+  color: #000000;
+  background-color: #ffffff;
+  color-scheme: light;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.form-grid input::placeholder {
+  color: #999999;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  border-color: #ff8c00;
+}
+
+.form-grid select:disabled {
+  background-color: #f4f4f4;
+  color: #777777;
+  cursor: not-allowed;
+}
+
+/* Farmer ID + Lookup button sit on one row */
+.farmerid-row {
+  display: flex;
+  gap: 8px;
+}
+
+.farmerid-row input {
+  flex: 1;
+}
+
+.lookup-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #ff8c00;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.lookup-btn:hover {
+  background-color: #e07b00;
+}
+
+.lookup-btn-disabled {
+  background-color: #ffc178;
+  cursor: not-allowed;
+}
+
+/* Farmer lookup result card */
+.lookup-card-success,
+.lookup-card-error {
+  grid-column: 1 / -1;
+  position: relative;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: -0.5rem;
+}
+
+.lookup-card-success {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.lookup-card-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.lookup-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #999999;
+  cursor: pointer;
+}
+
+.lookup-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+}
+
+.lookup-icon-success { color: #16a34a; font-size: 1.3rem; }
+.lookup-icon-error { color: #dc2626; font-size: 1.3rem; }
+
+.lookup-title { font-weight: 700; color: #166534; }
+.lookup-title-error { font-weight: 700; color: #991b1b; }
+.lookup-subtitle { font-size: 0.85rem; color: #666666; }
+
+.lookup-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 0.75rem;
+}
+
+.lookup-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.lookup-label { color: #666666; }
+.lookup-value { font-weight: 600; color: #000000; }
+
+.lookup-autofill-btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #16a34a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.avatar-lg {
+  height: 10rem;
+  width: 10rem;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+

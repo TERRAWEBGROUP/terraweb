@@ -21,7 +21,7 @@
     color: var(--nav-text);
     text-decoration: none;
     font-weight: 600;
-    font-size: 20px;
+    font-size: 15px;
     
   text-decoration: none;
   /* height: 100%; */
@@ -41,7 +41,7 @@
   .navbar .navbar_sub-menu label {
    
     font-weight: 600;
-    font-size: 20px;
+    font-size: 15px;
     
   text-decoration: none;
   height: 100%;
@@ -296,7 +296,7 @@
     color: var(--nav-text);
     text-decoration: none;
     font-weight: 600;
-    font-size: 20px;
+    font-size: 15px;
     
   text-decoration: none;
   /* height: 100%; */
@@ -316,7 +316,7 @@
   .usernavbar .usernavbar_sub-menu label {
    
     font-weight: 600;
-    font-size: 20px;
+    font-size: 15px;
     
   text-decoration: none;
   height: 100%;

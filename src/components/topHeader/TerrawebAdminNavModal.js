@@ -34,17 +34,22 @@ export default function TerrawebAdminNavModal(props) {
     props.toggleModal();
   };
 
+  const navigateCompanies = () => {
+    
+    navigate("/companies");
+    props.toggleModal();
+  };
   const navigateUsers = () => {
     // window.location.pathname = "/users";
     navigate("/users");
     props.toggleModal();
   };
 
-  const navigateDeleteUser = () => {
-    // window.location.pathname = "/users";
-    navigate("/users");
-    props.toggleModal();
-  };
+  // const navigateDeleteUser = () => {
+  //   // window.location.pathname = "/users";
+  //   navigate("/users");
+  //   props.toggleModal();
+  // };
   const navigateMessages = () => {
     // window.location.pathname = "/messages";
     navigate("/messages");
@@ -53,6 +58,11 @@ export default function TerrawebAdminNavModal(props) {
   const navigateProfile = () => {
     // window.location.pathname = "/profile";
     navigate("/profile");
+    props.toggleModal();
+  };
+  const navigateContactus = () => {
+    // window.location.pathname = "/profile";
+    navigate("/contactus");
     props.toggleModal();
   };
   const navigateRecords = () => {
@@ -68,7 +78,11 @@ export default function TerrawebAdminNavModal(props) {
   };
   const navigateSummary = () => {
     // window.location.pathname = "/records";
-    navigate("/records");
+    navigate("/records/summary");
+    props.toggleModal();
+  };
+  const navigateModules = () => {
+    navigate("/modules");
     props.toggleModal();
   };
   const handleLogout = () => {
@@ -112,6 +126,12 @@ export default function TerrawebAdminNavModal(props) {
               <span className="ml2">Home</span>
             </label>
           </li>
+          <li onClick={navigateCompanies} className="modal-link">
+            <label>
+              <i className="fas fa-building"></i>
+              <span className="ml2">Companies</span>
+            </label>
+          </li>
 
           {/* <li onClick={navigateBlog} className="modal-link">
             <label>
@@ -120,7 +140,7 @@ export default function TerrawebAdminNavModal(props) {
             </label>
           </li> */}
           <div className="caret flex ">
-            <li onClick={toggleDropdownUsers} className="modal-link">
+            <li onClick={navigateUsers} className="modal-link">
               <label>
                 <i className="fas fa-clipboard"></i>
                 <span className="ml2">Users</span>
@@ -138,34 +158,39 @@ export default function TerrawebAdminNavModal(props) {
                 </label>
               </div>
             ) : null}
-            {dropdownActiveUsers ? (
-              <div className="left">
                 {/* caret for dropdown up toggle */}
+            {/* {dropdownActiveUsers ? (
+              <div className="left">
 
                 <label onClick={toggleDropdownUsers} className="dropdown-label">
                   <span
                     // className="dropdown-trigger-up"
                     className="fas fa-caret-square-up"
-                  ></span>
+                  >
+                    
+                  </span>
                 </label>
               </div>
-            ) : null}
+            ) : null} */}
           </div>
-          {dropdownActiveUsers ? (
+          {/* {dropdownActiveUsers ? (
             <div className="ml5 w-30">
               <label onClick={navigateUsers}>
                 <i className=""></i>
-                <span className="ml2"> All Users</span>
+                <span className="ml2"> Manage Users</span>
               </label>
-              <label onClick={navigateUsers}>
-                <i className=""></i>
-                <span className="ml2"> Add user</span>
-              </label>
+             
             </div>
-          ) : null}
+          ) : null} */}
         </ul>
 
         <ul className="modal_sub-menu">
+          <li onClick={navigateModules} className="modal-link">
+            <label>
+              <i className="fas fa-layer-group"></i>
+              <span className="ml2">Operations</span>
+            </label>
+          </li>
           <li onClick={navigateMessages} className="modal-link">
             <label>
               <i className="fas fa-solid fa-comment-dots"></i>
@@ -176,6 +201,12 @@ export default function TerrawebAdminNavModal(props) {
             <label>
               <i className="fas fa-user-circle"></i>
               <span className="ml2">My profile</span>
+            </label>
+          </li>
+          <li onClick={navigateContactus} className="modal-link">
+            <label>
+              <i className="fas fa-envelope"></i>
+              <span className="ml2">Contact Us</span>
             </label>
           </li>
 
@@ -213,10 +244,7 @@ export default function TerrawebAdminNavModal(props) {
           </div>
           {dropdownActive ? (
             <div className="ml5 w-30">
-              <label onClick={navigateRecords}>
-                <i className=""></i>
-                <span className="ml2">New Record</span>
-              </label>
+              
               <label onClick={navigateDailyRecord}>
                 <i className=""></i>
                 <span className="ml2">Daily Records</span>

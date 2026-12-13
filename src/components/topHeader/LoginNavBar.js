@@ -51,9 +51,15 @@ export default function LoginNavBar(props) {
 
       <ul className="navbar_sub-menu">
         <li className="nav-link">
-          <label onClick={() => navigate("/about")}>
+          <label onClick={() => navigate("/about-us")}>
             <i className="fas fa-solid fa-info-circle"></i>
-            <span className="ml2">About</span>
+            <span className="ml2">About Us</span>
+          </label>
+        </li>
+        <li className="nav-link">
+          <label onClick={() => navigate("/contactus")}>
+            <i className="fas fa-solid fa-phone"></i>
+            <span className="ml2">Contact Us</span>
           </label>
         </li>
         <li className="nav-link">

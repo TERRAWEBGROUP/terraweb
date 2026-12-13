@@ -41,6 +41,11 @@ export default function UserNavModal(props) {
     navigate("/profile");
     props.toggleModal();
   };
+  const navigateContactus = () => {
+    // window.location.pathname = "/profile";
+    navigate("/contactus");
+    props.toggleModal();
+  };
   const navigateDailyRecords = () => {
     // e.preventDefault();
     // window.location.href = "/records/dailyrecords";
@@ -51,14 +56,10 @@ export default function UserNavModal(props) {
   const navigateSummary = () => {
     navigate("/records/summary");
     props.toggleModal();
-
-    // e.preventDefault();
-
-    // Update the URL and handle navigation programmatically without a full page reload
-    // window.location.href = '/new-route';
-
-    // window.location.href = "/records/summary";
-    // window.location.pathname = "/records/summary";
+  };
+  const navigateModules = () => {
+    navigate("/modules");
+    props.toggleModal();
   };
 
   //handle logout
@@ -114,6 +115,12 @@ export default function UserNavModal(props) {
         </ul>
 
         <ul className="modal_sub-menu">
+          <li onClick={navigateModules} className="modal-link">
+            <label>
+              <i className="fas fa-layer-group"></i>
+              <span className="ml2">Operations</span>
+            </label>
+          </li>
           <li onClick={navigateMessages} className="modal-link">
             <label>
               <i className="fas fa-solid fa-comment-dots"></i>
@@ -124,6 +131,12 @@ export default function UserNavModal(props) {
             <label>
               <i className="fas fa-user-circle"></i>
               <span className="ml2">My profile</span>
+            </label>
+          </li>
+          <li onClick={navigateContactus} className="modal-link">
+            <label>
+              <i className="fas fa-envelope"></i>
+              <span className="ml2">Contact Us</span>
             </label>
           </li>
 

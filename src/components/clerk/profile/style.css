@@ -1,0 +1,331 @@
+/* body {
+  background: rgb(99, 39, 120)
+}
+
+
+@media screen and (max-width:900px) {
+  .co-container{
+    display: grid;
+  }
+  
+}
+
+.profile-button {
+  background: rgb(99, 39, 120);
+  box-shadow: none;
+  border: none
+}
+
+.profile-button:hover {
+  background: #682773
+}
+
+.profile-button:focus {
+  background: #682773;
+  box-shadow: none
+}
+
+.profile-button:active {
+  background: #682773;
+  box-shadow: none
+}
+
+.back:hover {
+  color: #682773;
+  cursor: pointer
+}
+
+.labels {
+  font-size: 11px;
+  display: block;
+  text-align: center;
+  padding: 5px 5px;
+  
+}
+
+.add-experience:hover {
+  background: #BA68C8;
+
+  color: #fff;
+  cursor: pointer;
+  border: solid 1px #BA68C8
+} */
+
+/* new css AI */
+/* SCOPE ALL STYLES */
+
+/* .admin-profile-wrapper {
+
+}
+
+
+.admin-profile-wrapper body {
+  background: #fdf7f0;
+}
+
+
+.admin-profile-wrapper .container {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 3rem auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.admin-profile-wrapper .container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+
+.admin-profile-wrapper .co-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width:900px) {
+  .admin-profile-wrapper .co-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.admin-profile-wrapper .profile-sidebar {
+  background: #fff8f0;
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(252,156,28,0.2);
+  transition: .3s ease;
+}
+
+.admin-profile-wrapper .rounded-circle {
+  border: 3px solid #fc9c1c;
+  border-radius: 50%;
+  padding: 4px;
+  width: 150px;
+}
+
+
+.admin-profile-wrapper .username {
+  color: #e65100;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.admin-profile-wrapper .profile-info span {
+  font-weight: bold;
+  color: #fc9c1c;
+}
+
+
+.admin-profile-wrapper .profile-settings,
+.admin-profile-wrapper .change-password {
+  background: #fff8f0;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(252,156,28,0.1);
+}
+
+.admin-profile-wrapper .form-group {
+  margin-bottom: 1.4rem;
+}
+
+.admin-profile-wrapper input {
+  width: 100%;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #ffcc80;
+}
+
+.admin-profile-wrapper input:focus {
+  border-color: #fc9c1c;
+  box-shadow: 0 0 8px rgba(252,156,28,0.35);
+  outline: none;
+}
+
+
+.admin-profile-wrapper button {
+  background: #fc9c1c;
+  color: white;
+  padding: .8rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: .3s ease;
+  box-shadow: 0 4px 12px rgba(252,156,28,0.3);
+}
+
+.admin-profile-wrapper button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(252,156,28,0.5);
+}
+
+
+.admin-profile-wrapper .confirm-label {
+  color: #e65100;
+  cursor: pointer;
+}
+ */
+
+
+ /* new css AI */
+/* SCOPE ALL STYLES */
+.admin-profile-wrapper {}
+
+/* Body background only when inside component */
+.admin-profile-wrapper body {
+  background: #fdf7f0;
+}
+
+/* Container */
+.admin-profile-wrapper .container {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 2rem;
+  margin: 3rem auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.admin-profile-wrapper .container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* Grid Layout */
+.admin-profile-wrapper .co-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width:900px) {
+  .admin-profile-wrapper .co-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SIDEBAR CARD */
+.admin-profile-wrapper .profile-sidebar {
+  background: #fff8f0;
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(252,156,28,0.2);
+  transition: .3s ease;
+}
+
+.admin-profile-wrapper .rounded-circle {
+  border: 3px solid #fc9c1c;
+  border-radius: 50%;
+  padding: 4px;
+  width: 150px;
+}
+
+/* TEXT */
+.admin-profile-wrapper .username {
+  color: #e65100;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.admin-profile-wrapper .profile-info span {
+  font-weight: bold;
+  color: #fc9c1c;
+}
+
+/* FORMS */
+.admin-profile-wrapper .profile-settings,
+.admin-profile-wrapper .change-password {
+  background: #fff8f0;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(252,156,28,0.1);
+}
+
+.admin-profile-wrapper .form-group {
+  margin-bottom: 1.4rem;
+}
+
+.admin-profile-wrapper input {
+  width: 100%;
+  padding: .7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #ffcc80;
+}
+
+.admin-profile-wrapper input:focus {
+  border-color: #fc9c1c;
+  box-shadow: 0 0 8px rgba(252,156,28,0.35);
+  outline: none;
+}
+
+/* BUTTON – SAFE & SCOPED */
+.admin-profile-wrapper button {
+  background: #fc9c1c;
+  color: white;
+  padding: .8rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: .3s ease;
+  box-shadow: 0 4px 12px rgba(252,156,28,0.3);
+}
+
+.admin-profile-wrapper button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(252,156,28,0.5);
+}
+
+/* Confirm labels */
+.admin-profile-wrapper .confirm-label {
+  color: #e65100;
+  cursor: pointer;
+}
+
+/* EMAIL VERIFICATION BADGES */
+.admin-profile-wrapper .verified-badge {
+  color: #fff;
+  background: #4caf50;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+.admin-profile-wrapper .not-verified-badge {
+  color: #fff;
+  background: #ff9800;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+.admin-profile-wrapper .resend-btn {
+  background: #ff9800;
+  color: #fff;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-weight: bold;
+  transition: .3s ease;
+}
+
+.admin-profile-wrapper .resend-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-profile-wrapper .resend-msg {
+  font-size: 0.85rem;
+  color: #5d4037;
+  margin-top: 5px;
+}

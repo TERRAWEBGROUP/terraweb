@@ -9,6 +9,13 @@ import { loadUser } from "../../redux/loginSlice";
 
 import { Oval } from "react-loader-spinner";
 
+
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { fetchCompanies } from "../../redux/companySlice";
+
+
+
 import "./register.css";
 import "tachyons";
 import Register from "./Register";
@@ -63,6 +70,9 @@ function RegisterAdmin(props) {
 
   //show is loading animation
   const [isLoading, setIsLoading] = useState(null);
+
+    const companiesList = useSelector((state) => state.companies?.list || []);
+
 
   // const { user } = useSelector((state) => state.login);
   const dispatch = useDispatch();
@@ -124,19 +134,7 @@ function RegisterAdmin(props) {
       username: event.target.value,
     }));
   };
-  // //handle company input
-  // const onCompanyChange = (event) => {
-  //   if (names.company.length >= 3) {
-  //     setFlag(1);
-  //   } else {
-  //     setFlag(2);
-  //   }
-  //   // Spreading "...state" ensures we don't "lose" fname,lname,email... etc
-  //   setNames((names) => ({
-  //     ...names,
-  //     company: event.target.value,
-  //   }));
-  // };
+
   //handle phone input
   const onPhoneChange = (event) => {
     if (names.phone.length >= 10) {
@@ -210,6 +208,12 @@ function RegisterAdmin(props) {
       setPasswordErr("not match");
     }
   };
+
+    useEffect(() => {
+      dispatch(fetchCompanies());
+    }, [dispatch]);
+  
+  
 
   //handle company input
   const onCompanyChange = (event) => {
@@ -391,34 +395,26 @@ function RegisterAdmin(props) {
             </option>
           ))}
         </select>
-        <b className="b f4">Choose your company</b>
+      <b className="b f4">Choose your company</b>
+   
+
         <select
-          className="rounded f4 bg-white tracked br-pill w-25-l w-25-m"
+          id="company"
+          className="rounded f4 bg-white tracked br-pill w-50-ns"
           value={names.company}
-          onChange={onCompanyChange}
+          onChange={(e) => setNames((prev) => ({ ...prev, company: e.target.value }))}
+          required
         >
-          {companies.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.text}
+          <option value="">-- Choose a company --</option>
+          {(Array.isArray(companiesList) ? companiesList : []).map((company, idx) => (
+            <option key={idx} value={company.name}>
+              {company.name}
             </option>
           ))}
         </select>
 
-        <div>
-          <h2>
-            <label className="b f4 ">
-              Enter <b>Farmer ID</b> if you have one
-            </label>
-          </h2>
-          <input
-            // ref={firstnameref}
-            className="w-100 w-50-ns tl  "
-            placeholder="Farmer ID"
-            type="text"
-            name="farmerid"
-            onChange={onFarmeridChange}
-          />
-        </div>
+
+  
 
         {foundErr ? <label className="dt b red mv3">{foundErr}</label> : null}
 

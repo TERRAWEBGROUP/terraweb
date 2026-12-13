@@ -73,6 +73,12 @@ export default function UserDashboardHeader(props) {
             <span className="ml2">My profile</span>
           </label>
         </li>
+        <li className="nav-link">
+          <label onClick={() => navigate("/contactus")}>
+            <i className="fas fa-envelope"></i>
+            <span className="ml2">Contact Us</span>
+          </label>
+        </li>
         <div className="dropdown">
           <li className="nav-link">
             <label onClick={() => navigate("/records")}>

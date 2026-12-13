@@ -1,0 +1,7 @@
+.mylogindiv {
+  min-height: 80vh; /* ensures it fills the screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}

@@ -1,7 +1,7 @@
 .app-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   padding: 1rem;
   overflow: auto;
   background-color: #fc9c1c;
@@ -68,14 +68,27 @@ table {
   width: 100%;
 }
 
-th,
+/* th,
 td {
   border: 1px solid #000000;
   text-align: left;
   padding: 8px;
   font-size: 32px;
   
+} */
+
+th,
+td {
+    padding: 6px 10px;   /* smaller spacing */
+  font-size: 10px;     /* MUCH smaller, cleaner */
+  vertical-align: middle; /* ensures perfect alignment */
+  
 }
+
+td:empty::after {
+  content: "\00A0"; /* non-breaking space */
+}
+
 
 th {
   background-color: rgb(254, 254, 254);

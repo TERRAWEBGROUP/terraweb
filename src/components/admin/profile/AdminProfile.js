@@ -1,272 +1,349 @@
-import React, { useState, Fragment, useEffect, useRef } from "react";
 
-import "tachyons";
 
-import "./style.css";
-// import "bootstrap/dist/css/bootstrap.min.css";
-
-import data from "./mock-data.json";
-
+// new with company plus admin data
+import React, { useState, useEffect } from "react";
 import Cookies from "js-cookie";
-
-import { Circles } from "react-loader-spinner";
-
-import { confirmAlert } from "react-confirm-alert";
-import "react-confirm-alert/src/react-confirm-alert.css";
-import { Divider } from "@tremor/react";
+import "./style.css";
 
 const AdminProfile = () => {
-  const [contacts, setContacts] = useState(data);
-  const [addFormData, setAddFormData] = useState({
-    username: "",
-    email: "",
+  const [profile, setProfile] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-    company: "",
-    category: "",
-    phone: "",
-  });
-
-  const [editFormData, setEditFormData] = useState({
-    id: "",
-    username: "",
-    email: "",
-    joined: "",
-    company: "",
-    category: "",
-    phone: "",
-    status: "",
-  });
-
-  const [editContactId, setEditContactId] = useState(null);
-
-  //display success info after successful registration
-  const [success, setSuccess] = useState("");
-  const [deleteState, setDeleteState] = useState("");
-
-  const [foundErr, setFoundErr] = useState(null);
-  const [foundErrAdd, setFoundErrAdd] = useState(null);
-  const [isLoading, setIsLoading] = useState(null);
-  const [isLoadingAdd, setIsLoadingAdd] = useState(null);
-  const [isLoadingSave, setIsLoadingSave] = useState(null);
-
-  //analysis Constants
-  const [totalUsers, settotalUsers] = useState(null);
-
-  const [totalActiveUsers, settotalActiveUsers] = useState(null);
-
-  //store select values in an array
-  const options = [
-    { value: "", text: "-- select Category --" },
-    { value: "farmer", text: "farmer" },
-    { value: "fieldAdmin", text: "fieldAdmin" },
-  ];
-  const [val, setVal] = useState("");
-
-  const [names, setNames] = useState({
-    fullname: "",
-    category: options[0].value,
-    username: "",
-    company: "",
-    phone: val,
-    gender: options[0].value,
-    status: "",
-  });
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [updateMsg, setUpdateMsg] = useState("");
+  const [isUpdating, setIsUpdating] = useState(false);
 
   useEffect(() => {
-    //fetch agents
-    const fetchProfile = () => {
-      let adminCookie = "";
-      adminCookie = Cookies.get("sessionidadmin");
-      let userid = "";
-      userid = Cookies.get("sessioniduser");
-      if (adminCookie.length >= 1 || userid.length >= 1) {
-        setIsLoading(true);
-        setTimeout(() => {
-          fetch("https://api.terraweb.africa/loadProfile", {
-            method: "post",
-            headers: { "Content-Type": "application/JSON" },
-            body: JSON.stringify({
-              adminid: adminCookie,
-              userid: userid,
-            }),
-          })
-            .then(function (response) {
-              if (response.status === 400) {
-                throw Error("Wrong credentials");
-              }
-              if (response === 500) {
-                throw Error("Could not complete request because of an error");
-              }
-
-              return response.json();
-            })
-            .then((user) => {
-              if (user[0].username.length >= 1) {
-                //load data
-
-                setFoundErrAdd(null);
-
-                setIsLoading(null);
-                setContacts(user);
-
-                setSuccess(null);
-                setDeleteState(null);
-
-                //store a name after load to display in the title of the users table
-                setNames((names) => ({
-                  ...names,
-                  company: user[0].company,
-                }));
-              } else {
-                //dont load
-
-                setFoundErrAdd(null);
-                setFoundErr(null);
-                setIsLoading(null);
-                setDeleteState(null);
-              }
-            })
-            .catch((err) => {
-              // setFoundErr(err.message);
-              setIsLoading(null);
-              // setFlag(1);
-            });
-        }, 150);
-      } else {
-        setIsLoading(null);
-      }
-    };
-
     fetchProfile();
   }, []);
 
+  const fetchProfile = async () => {
+    try {
+      const adminid =
+        Cookies.get("sessionidadmin") || "";
+
+      if (!adminid) {
+        setIsLoading(false);
+        return;
+      }
+
+      const response = await fetch(
+        "https://api.terraweb.africa/loadProfileAdmin",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            adminid,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+        setProfile(result.data);
+      }
+
+      setIsLoading(false);
+    } catch (err) {
+      console.error(err);
+      setIsLoading(false);
+    }
+  };
+
+  const handleUpdatePassword = async () => {
+    const adminid =
+      Cookies.get("sessionidadmin") || "";
+
+    if (!adminid) return;
+
+    if (
+      !currentPassword ||
+      !newPassword ||
+      !confirmPassword
+    ) {
+      setUpdateMsg(
+        "Please fill all password fields"
+      );
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setUpdateMsg(
+        "New password and confirm password do not match"
+      );
+      return;
+    }
+
+    try {
+      setIsUpdating(true);
+      setUpdateMsg("");
+
+      const response = await fetch(
+        "https://api.terraweb.africa/update",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            id: adminid,
+            email: profile?.email,
+            password: currentPassword,
+            newpass: newPassword,
+            confirmPass: confirmPassword,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result);
+      }
+
+      setUpdateMsg(
+        "✅ Password updated successfully"
+      );
+
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (err) {
+      console.error(err);
+
+      setUpdateMsg(
+        "❌ Unable to update password. Try again later."
+      );
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="tc mt5">
+        <div className="loader">
+          Loading profile...
+        </div>
+      </div>
+    );
+  }
+
+  const initials =
+    profile?.company
+      ?.split(" ")
+      .map((x) => x[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "TW";
+
   return (
-    <div className="container z-index:100 rounded bg-white  pa3 center br4 mt6 shadow-3">
-      <div className="co-container flex ">
-        <div className="col-md-3 border-right fl pv5 pa5">
-          <div className="d-flex flex-column align-items-center text-center p-3 py-5 flex tc center">
-            <img
-              className="rounded-circle mt-5"
-              alt="profile"
-              width="150px"
-              src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"
+    <div className="admin-profile-wrapper mt6">
+      <div className="co-container">
+
+        {/* Sidebar */}
+        <div className="profile-sidebar">
+
+          <div
+            style={{
+              width: "90px",
+              height: "90px",
+              borderRadius: "50%",
+              backgroundColor: "#fc9c1c",
+              color: "#fff",
+              fontWeight: "700",
+              fontSize: "32px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 15px",
+            }}
+          >
+            {initials}
+          </div>
+
+          <h3 className="username">
+            {profile?.username}
+          </h3>
+
+          <p className="email">
+            Company Administrator
+          </p>
+
+          <div className="profile-info">
+            <p>
+              <span>Company:</span>{" "}
+              {profile?.company}
+            </p>
+
+            <p>
+              <span>Status:</span>{" "}
+              {profile?.status || "Active"}
+            </p>
+
+            <p>
+              <span>Industry:</span>{" "}
+              {profile?.industry}
+            </p>
+
+            <p>
+              <span>Location:</span>{" "}
+              {profile?.location}
+            </p>
+          </div>
+        </div>
+
+        {/* Admin Profile */}
+        <div className="profile-settings">
+          <h4>Administrator Profile</h4>
+
+          <div className="form-group">
+            <label>Username</label>
+            <input
+              disabled
+              value={profile?.username || ""}
             />
-            <span className="b f3">
-              {contacts[0].username ? contacts[0].username : ""}
-            </span>
-            <span className="b f4">
-              {contacts[0].email ? contacts[0].email : ""}
-            </span>
+          </div>
 
-            <span>
-              <label className="b f4">Status:</label>
-              <label className="ml2 b f3">
-                {contacts[0].status ? contacts[0].status : ""}
-              </label>
-            </span>
-            <span>
-              <label className="b f4">Company:</label>
-              <label className="ml2 b f3">
-                {contacts[0].company ? contacts[0].company : ""}
-              </label>
-            </span>
+          <div className="form-group">
+            <label>Full Name</label>
+            <input
+              disabled
+              value={profile?.fullname || ""}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Email</label>
+            <input
+              disabled
+              value={profile?.email || ""}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Phone</label>
+            <input
+              disabled
+              value={profile?.phone || ""}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Gender</label>
+            <input
+              disabled
+              value={profile?.gender || ""}
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Role</label>
+            <input
+              disabled
+              value={profile?.category || ""}
+            />
           </div>
         </div>
-        <div className="col-md-5 border-right fl tc pv5 pa5">
-          <div className="p-3 py-5">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <h4 className="b f2">Profile Settings</h4>
-            </div>
-            <div className="dt center">
-              <div className=" ">
-                <label className="b f3  w-100">Full Name</label>
-                <input
-                  type="text"
-                  className="w-100"
-                  placeholder="Full Name"
-                  value={contacts[0].fullname ? contacts[0].fullname : ""}
-                />
-              </div>
-            </div>
-            <div className="dt center pt2 ">
-              <label className="b f3  w-100">Mobile Number</label>
-              <div className="dib flex">
-                <input
-                  type="text"
-                  className="w-100"
-                  placeholder="Phone number"
-                  value={contacts[0].phone ? contacts[0].phone : ""}
-                />
-                <label className="b red f4 hover-blue">
-                  Not Confirmed. Click here to confirm
-                </label>
-              </div>
 
-              <div className="dt cente mr0 pt2 ">
-                <label className=" b f3  w-100">Email</label>
-                <div className="dib flex">
-                  <input
-                    type="text"
-                    className="w-100"
-                    placeholder="Email"
-                    value={contacts[0].email ? contacts[0].email : ""}
-                  />
-                  <label className="b red f4 hover-blue">
-                    Not Confirmed. Click here to confirm
-                  </label>
-                </div>
-              </div>
-            </div>
+        {/* Company + Password */}
+        <div className="profile-settings">
+          <h4>Company Information</h4>
 
-            <div className="ma3 ">
-              <button className="bg-orange pa2  br-pill white f3 b hover-bg-orange hover-white center">
-                Save Profile
-              </button>
-            </div>
+          <div className="form-group">
+            <label>Company Name</label>
+            <input
+              disabled
+              value={profile?.company || ""}
+            />
           </div>
-        </div>
-        <div className="col-md-4   tc pv2 pa3">
-          <div className="p-3 py-5">
-            <div className="d-flex justify-content-between align-items-center experience">
-              <span>
-                <label className="tc b f3">Change Password</label>
-              </span>
-            </div>
-            <br />
-            <div className="col-md-12">
-              <label className="labels">Current Password</label>
-              <input
-                type="password"
-                className="form-control "
-                placeholder="Current Password"
-              />
-            </div>
-            <br />
-            <div className="col-md-12">
-              <label className="labels">New Password</label>
-              <input
-                type="password"
-                className="form-control"
-                placeholder="New Password"
-              />
-            </div>
-            <div className="col-md-12">
-              <label className="labels">Confirm New Password</label>
-              <input
-                type="password"
-                className="form-control"
-                placeholder="Confirm New Password"
-              />
-            </div>
+
+          <div className="form-group">
+            <label>Industry</label>
+            <input
+              disabled
+              value={profile?.industry || ""}
+            />
           </div>
-          <div className="ma3">
-            <button className="bg-orange pa2  br-pill white f3 b hover-bg-orange hover-white center">
-              Update Password
+
+          <div className="form-group">
+            <label>Total Users</label>
+            <input
+              disabled
+              value={profile?.totalUsers || 0}
+            />
+          </div>
+
+         
+
+          <hr />
+
+          <h4>Change Password</h4>
+
+          <div className="form-group">
+            <label>Current Password</label>
+            <input
+              type="password"
+              value={currentPassword}
+              onChange={(e) =>
+                setCurrentPassword(
+                  e.target.value
+                )
+              }
+            />
+          </div>
+
+          <div className="form-group">
+            <label>New Password</label>
+            <input
+              type="password"
+              value={newPassword}
+              onChange={(e) =>
+                setNewPassword(
+                  e.target.value
+                )
+              }
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Confirm Password</label>
+            <input
+              type="password"
+              value={confirmPassword}
+              onChange={(e) =>
+                setConfirmPassword(
+                  e.target.value
+                )
+              }
+            />
+          </div>
+
+          <div className="btn-container">
+            <button
+              onClick={handleUpdatePassword}
+              disabled={isUpdating}
+            >
+              {isUpdating
+                ? "Updating..."
+                : "Update Password"}
             </button>
           </div>
+
+          {updateMsg && (
+            <div className="resend-msg mt2">
+              {updateMsg}
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 };
+
 export default AdminProfile;

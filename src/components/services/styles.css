@@ -1,0 +1,412 @@
+/* TerraWeb — custom styles layered on top of Tachyons utilities */
+/* 
+
+
+*/
+/* TerraWeb — custom styles layered on top of Tachyons utilities */
+
+:root {
+  --tw-orange: #f0821f;
+  --tw-orange-dark: #d9720f;
+  --tw-dark: #14140f;
+  --tw-dark-2: #1c1c16;
+  --tw-green: #3a8a4a;
+  --tw-blue: #2f6fd6;
+  --tw-brown: #6b4226;
+  --tw-purple: #7c4dc4;
+  --tw-teal: #189b93;
+  --tw-pink: #d63a83;
+  --tw-gold: #d6a72e;
+  --tw-navy: #1f3a6b;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #232320;
+}
+
+.tw-bg-dark { background-color: var(--tw-dark); }
+.tw-bg-orange { background-color: var(--tw-orange); }
+.tw-orange { color: var(--tw-orange); }
+.tw-bg-orange:hover { background-color: var(--tw-orange-dark); }
+
+.tw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  padding: .85rem 1.5rem;
+  border-radius: 4px;
+  font-size: .85rem;
+  transition: transform .15s ease, background-color .15s ease, opacity .15s ease;
+  white-space: nowrap;
+}
+.tw-btn:hover { transform: translateY(-1px); }
+
+.tw-btn-primary {
+  background-color: var(--tw-orange);
+  color: #fff;
+  border: 1px solid var(--tw-orange);
+}
+.tw-btn-primary:hover { background-color: var(--tw-orange-dark); }
+
+.tw-btn-outline {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.5);
+}
+.tw-btn-outline:hover { border-color: #fff; background-color: rgba(255,255,255,.08); }
+
+.tw-btn-dark-outline {
+  background-color: transparent;
+  color: var(--tw-dark);
+  border: 1px solid var(--tw-dark);
+}
+.tw-btn-dark-outline:hover { background-color: var(--tw-dark); color: #fff; }
+
+/* ---------- Nav ---------- */
+.tw-nav-link {
+  color: #cfcfc8;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+.tw-nav-link:hover, .tw-nav-link.active {
+  color: var(--tw-orange);
+  border-bottom-color: var(--tw-orange);
+}
+
+/* ---------- Hero ---------- */
+.tw-hero {
+  position: relative;
+  background: linear-gradient(120deg, #101008 40%, #201c14 100%);
+}
+/* Wraps the photo + both overlay cards. No overflow:hidden here —
+   the dashboard card intentionally overhangs the photo's edge. */
+.tw-hero-media {
+  position: relative;
+}
+
+.tw-hero-photo {
+  border-radius: 8px;
+  overflow: hidden; /* clips the background image / rounded corners only */
+  min-height: 360px;
+  background: #333 center/cover no-repeat;
+}
+
+.tw-stat-card {
+  background: rgba(20,20,15,.92);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 8px;
+  padding: .9rem 1.1rem;
+  color: #fff;
+  min-width: 150px;
+}
+.tw-stat-card + .tw-stat-card { margin-top: .6rem; }
+.tw-stat-num { font-size: 1.35rem; font-weight: 800; line-height: 1; }
+.tw-stat-label { font-size: .68rem; color: #a9a9a1; text-transform: uppercase; letter-spacing: .04em; }
+.tw-stat-delta { font-size: .68rem; color: #6fd08c; }
+
+.tw-dash-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 20px 45px rgba(0,0,0,.35);
+  padding: 1rem;
+  color: #232320;
+}
+.tw-dash-mini {
+  background: #f6f6f3;
+  border-radius: 6px;
+  padding: .55rem .6rem;
+}
+.tw-dash-mini-num { font-size: 1.4rem; font-weight: 800; }
+.tw-dash-mini-label { font-size: .84rem; color: #8a8a80; }
+.tw-dash-mini-delta { font-size: .80rem; color: #3a8a4a; padding: 0.7rem; }
+
+.tw-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid var(--tw-dark);
+  background-size: cover; background-position: center;
+  margin-left: -10px;
+}
+.tw-avatar:first-child { margin-left: 0; }
+
+/* ---------- Feature strip ---------- */
+.tw-strip {
+  background: #12120d;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.tw-strip-item { color: #d8d8d0; font-size: 1.2rem; font-weight: 600; }
+.tw-strip-icon {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(240,130,31,.15);
+  color: var(--tw-orange);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Section headers ---------- */
+.tw-eyebrow {
+  color: var(--tw-orange);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: .08em;
+}
+.tw-h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -.01em; }
+.tw-rule {
+  width: 46px; height: 3px; background: var(--tw-orange); margin: .9rem auto 0;
+}
+
+/* ---------- Solution cards ---------- */
+.tw-card {
+  border: 1px solid #e7e6e1;
+  border-radius: 10px;
+  padding: 1.35rem;
+  background: #fff;
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  height: 100%;
+}
+.tw-card:hover {
+  box-shadow: 0 14px 30px rgba(20,20,15,.08);
+  transform: translateY(-3px);
+  border-color: #e0ded6;
+}
+.tw-icon-circle {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; flex: none;
+}
+.tw-card h3 { font-size: 1.7rem; font-weight: 800; margin: 0 0 .35rem; }
+.tw-card p.desc { color: #6f6f66; font-size: 1.2rem; line-height: 1.4; margin: 0 0 .7rem; }
+.tw-bullets { list-style: none; padding: 0; margin: 0 0 .8rem; }
+.tw-bullets li {
+  font-size: 1.2rem; color: #45453e; margin-bottom: .3rem;
+  display: flex; align-items: flex-start; gap: .4rem;
+}
+.tw-bullets li svg { flex: none; margin-top: 2px; }
+.tw-learn {
+  font-size: 1.2rem; font-weight: 700; color: var(--tw-orange);
+  display: inline-flex; align-items: center; gap: .3rem;
+}
+.tw-learn:hover { color: var(--tw-orange-dark); }
+
+.tw-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+@media (max-width: 1024px) {
+  .tw-solutions-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 550px) {
+  .tw-solutions-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Process timeline ---------- */
+.tw-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: .5rem;
+  position: relative;
+}
+.tw-timeline::before {
+  content: "";
+  position: absolute;
+  top: 21px; left: 8%; right: 8%;
+  height: 1px;
+  background: repeating-linear-gradient(to right, #d7d6cf 0 6px, transparent 6px 12px);
+  z-index: 0;
+}
+.tw-timeline-step { position: relative; z-index: 1; text-align: center; }
+.tw-timeline-num {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; margin: 0 auto .6rem;
+}
+.tw-timeline-title { font-weight: 800; font-size: 1.2rem; }
+.tw-timeline-desc { font-size: 1rem; color: #6f6f66; margin-top: .25rem; }
+@media (max-width: 700px) {
+  .tw-timeline { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .tw-timeline::before { display: none; }
+}
+
+/* ---------- Why choose ---------- */
+.tw-why-item { text-align: center; }
+.tw-why-icon {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: #f0f3ee; color: var(--tw-green);
+  display: inline-flex; align-items: center; justify-content: center;
+  margin: 0 auto .5rem;
+}
+.tw-why-title { font-weight: 800; font-size: 1.2rem; }
+.tw-why-desc { font-size: .85rem; color: #8a8a80; margin-top: .2rem; }
+
+.tw-testimonial {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.2rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,.15);
+}
+.tw-testimonial p { font-style: italic; font-size: 1.2rem; color: #3a3a34; }
+.tw-testimonial .name { font-weight: 800; font-size: 1rem; }
+
+.tw-dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #d7d6cf; display: inline-block; margin-right: 4px;
+}
+.tw-dots span.active { background: var(--tw-orange); width: 16px; border-radius: 3px; }
+
+/* ---------- CTA ---------- */
+.tw-cta { background: var(--tw-dark); }
+
+/* ---------- Footer strip ---------- */
+.tw-footer-strip { background: #f6f6f3; border-top: 1px solid #ece9e2; }
+.tw-footer-strip-item { font-size: 1.05rem; font-weight: 700; color: #4a4a42; }
+
+/* ==========================================================================
+   Hero overlay cards — positioning + dashboard chart internals
+   (adds to .tw-stat-card / .tw-dash-card / .tw-dash-mini above, no renames)
+   ========================================================================== */
+
+/* Wraps the 3 stacked .tw-stat-card blocks, floats top-right,
+   positioned relative to .tw-hero-media (not the clipped .tw-hero-photo) */
+.tw-hero-stats {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+}
+
+/* Wraps the .tw-dash-card, floats bottom-right, overhanging the photo edge —
+   relies on .tw-hero-media having no overflow:hidden to stay uncropped */
+.tw-hero-dash {
+  position: absolute;
+  bottom: -2.5rem;
+  right: -1.5rem;
+  z-index: 2;
+  width: 380px;
+}
+
+.tw-dash-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0 0 .7rem;
+}
+
+.tw-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(70px, 1fr));
+  gap: .5rem;
+  margin-bottom: .9rem;
+}
+
+.tw-dash-charts {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: .8rem;
+  border-top: 1px solid #eee;
+  padding-top: .8rem;
+}
+.tw-dash-chart-title {
+  font-size: .82rem;
+  color: #8a8a80;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-bottom: .3rem;
+}
+.tw-dash-trend { width: 100%; height: 34px; display: block; }
+.tw-dash-xaxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: .78rem;
+  color: #b0b0a6;
+  margin-top: .15rem;
+}
+.tw-dash-donut-row { display: flex; align-items: center; gap: .5rem; }
+.tw-dash-legend {
+  list-style: none; margin: 0; padding: 0;
+  font-size: .82rem; color: #45453e;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.tw-dash-legend-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  display: inline-block; margin-right: .35rem;
+}
+
+
+@media (max-width: 1024px) {
+  .tw-hero-grid { grid-template-columns: 1fr !important; }
+  .tw-strip-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .tw-why-grid { grid-template-columns: repeat(3, 1fr) !important; }
+
+  
+
+  /* Stack overlays under the photo instead of floating on small/medium screens */
+  .tw-hero-stats {
+    position: static;
+    display: flex;
+    gap: .6rem;
+    margin-bottom: 1rem;
+  }
+  .tw-hero-stats .tw-stat-card { margin-top: 0 !important; flex: 1; }
+  .tw-hero-dash { position: static; width: 100%; margin-top: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .tw-strip-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .tw-why-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .tw-h2 { font-size: 1.4rem; }
+  .tw-nav-links { display: none !important; }
+
+  .tw-hero-stats { flex-direction: column; }
+  .tw-dash-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tw-why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 48em) {
+  .tw-why-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 64em) {
+  .tw-why-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* ==========================================================================
+   Type scale bump — targeted, not global
+   Tachyons' f1–f7 classes are the ONLY thing controlling headline/body/button
+   text on this page. Overriding them directly bumps text size ~10–15% while
+   leaving every padding/margin/gap class (pa, ph, pv, mv, mb, mt, gap) exactly
+   as-is, so spacing and layout proportions don't shift.
+   Defaults for reference: f1 3rem / f2 2.25rem / f3 1.5rem / f4 1.25rem /
+   f5 1rem / f6 .875rem / f7 .75rem
+   ========================================================================== */
+.f1 { font-size: 3.4rem !important; }
+.f2 { font-size: 2.6rem !important; }
+.f3 { font-size: 1.7rem !important; }
+.f4 { font-size: 1.4rem !important; }
+.f5 { font-size: 1.1rem !important; }
+.f6 { font-size: 1rem !important; }
+.f7 { font-size: .85rem !important; }
+
+/* ==========================================================================
+   Side gutter fix
+   mw9 (96rem / 1536px) plus ph4-l's 2rem padding was leaving too much empty
+   space on the edges at typical desktop widths. Cap the content width a bit
+   tighter and trim the large-screen gutter — spacing-only change, doesn't
+   touch font sizes above.
+   ========================================================================== */
+.mw9 {
+  max-width: 1320px;
+}
+@media screen and (min-width: 60em) {
+  .ph4-l {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}

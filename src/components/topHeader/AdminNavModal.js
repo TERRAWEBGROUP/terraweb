@@ -50,6 +50,11 @@ export default function AdminNavModal(props) {
     navigate("/messages");
     props.toggleModal();
   };
+  const navigateContactus = () => {
+   
+    navigate("/contactus");
+    props.toggleModal();
+  };
   const navigateProfile = () => {
     // window.location.pathname = "/profile";
     navigate("/profile");
@@ -68,7 +73,11 @@ export default function AdminNavModal(props) {
   };
   const navigateSummary = () => {
     // window.location.pathname = "/records";
-    navigate("/records");
+    navigate("/records/summary");
+    props.toggleModal();
+  };
+  const navigateModules = () => {
+    navigate("/modules");
     props.toggleModal();
   };
   const handleLogout = () => {
@@ -155,17 +164,20 @@ export default function AdminNavModal(props) {
             <div className="ml5 w-30">
               <label onClick={navigateUsers}>
                 <i className=""></i>
-                <span className="ml2"> All Users</span>
+                <span className="ml2"> Manage Users</span>
               </label>
-              <label onClick={navigateUsers}>
-                <i className=""></i>
-                <span className="ml2"> Add user</span>
-              </label>
+             
             </div>
           ) : null}
         </ul>
 
         <ul className="modal_sub-menu">
+          <li onClick={navigateModules} className="modal-link">
+            <label>
+              <i className="fas fa-layer-group"></i>
+              <span className="ml2">Operations</span>
+            </label>
+          </li>
           <li onClick={navigateMessages} className="modal-link">
             <label>
               <i className="fas fa-solid fa-comment-dots"></i>
@@ -176,6 +188,12 @@ export default function AdminNavModal(props) {
             <label>
               <i className="fas fa-user-circle"></i>
               <span className="ml2">My profile</span>
+            </label>
+          </li>
+          <li onClick={navigateContactus} className="modal-link">
+            <label>
+              <i className="fas fa-envelope"></i>
+              <span className="ml2">Contact Us</span>
             </label>
           </li>
 

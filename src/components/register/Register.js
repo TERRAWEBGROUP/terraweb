@@ -9,6 +9,10 @@ import { loadUser } from "../../redux/loginSlice";
 
 import { Oval } from "react-loader-spinner";
 
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { fetchCompanies } from "../../redux/companySlice";
+
 import "./register.css";
 import "tachyons";
 
@@ -23,14 +27,25 @@ function Register(props) {
     { value: "female", text: "female" },
   ];
 
-  //store select company values in an array
-  const companies = [
-    { value: "", text: "-- select company--" },
-    { value: "Terraweb", text: "Terraweb" },
-    { value: "Gatamura Dairy", text: "Gatamura Dairy" },
-    { value: "Mbuuni Coffee", text: "Mbuuni Coffee" },
-    { value: "Kanyua Tea", text: "Kanyua Tea" },
-  ];
+  // //store select company values in an array
+  // const companies = [
+  //   { value: "", text: "-- select company--" },
+  //   { value: "Terraweb", text: "Terraweb" },
+  //   { value: "Gatamura Dairy", text: "Gatamura Dairy" },
+  //   { value: "Mbuuni Coffee", text: "Mbuuni Coffee" },
+  //   { value: "Kanyua Tea", text: "Kanyua Tea" },
+  // ];
+
+  // const { user } = useSelector((state) => state.login);
+  const dispatch = useDispatch();
+  //fetch companies using get
+
+  const companiesList = useSelector((state) => state.companies?.list || []);
+
+  useEffect(() => {
+    dispatch(fetchCompanies());
+  }, [dispatch]);
+
 
   const [names, setNames] = useState({
     farmerid: "",
@@ -38,7 +53,7 @@ function Register(props) {
     lastName: "",
     fullname: "",
     username: "",
-    company: companies[0].value,
+    company: "",
     phone: "",
     gender: options[0].value,
   });
@@ -62,8 +77,7 @@ function Register(props) {
   //show is loading animation
   const [isLoading, setIsLoading] = useState(null);
 
-  // const { user } = useSelector((state) => state.login);
-  const dispatch = useDispatch();
+
 
   // //handle full name input
   // const onFnameChange = (event) => {
@@ -438,33 +452,23 @@ function Register(props) {
           ))}
         </select>
         <b className="b f4">Choose your company</b>
+   
+
         <select
-          className="rounded f4 bg-white tracked br-pill w-25-l w-25-m"
+          id="company"
+          className="rounded f4 bg-white tracked br-pill w-50-ns"
           value={names.company}
-          onChange={onCompanyChange}
+          onChange={(e) => setNames((prev) => ({ ...prev, company: e.target.value }))}
+          required
         >
-          {companies.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.text}
+          <option value="">-- Choose a company --</option>
+          {(Array.isArray(companiesList) ? companiesList : []).map((company, idx) => (
+            <option key={idx} value={company.name}>
+              {company.name}
             </option>
           ))}
         </select>
 
-        <div>
-          <h2>
-            <label className="b f4 ">
-              Enter <b>Farmer ID</b> if you have one
-            </label>
-          </h2>
-          <input
-            // ref={firstnameref}
-            className="w-100 w-50-ns tl  "
-            placeholder="Farmer ID"
-            type="text"
-            name="farmerid"
-            onChange={onFarmeridChange}
-          />
-        </div>
 
         {foundErr ? <label className="dt b red mv3">{foundErr}</label> : null}
 
@@ -495,13 +499,13 @@ function Register(props) {
         ) : null}
 
         <div className=" w-100  ">
-          <button className="btn btn-orange sign_in ">
+          <button className="btn btn-orange sign_in f3 ">
             <label className="link-orange " onClick={onSubmitRegister}>
               Register
             </label>
           </button>
 
-          <button className="btn btn-white ">
+          <button className="btn btn-white f3">
             <label onClick={() => navigate("/login")} className="link-white">
               Sign In
             </label>
