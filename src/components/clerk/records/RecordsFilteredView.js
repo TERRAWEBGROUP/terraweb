@@ -215,6 +215,16 @@ const RecordsFilteredView = ({
               {renderSortIcon("companyname")}
             </th>
 
+            {/* Route / village */}
+
+            <th
+              className="pa3 tl nowrap pointer bb b--black-10 f2 fw5"
+              onClick={() => handleSort?.("route_name")}
+            >
+              Route / Village
+              {renderSortIcon("route_name")}
+            </th>
+
             {/* Full Name */}
 
             <th
@@ -300,7 +310,7 @@ const RecordsFilteredView = ({
           ) : (
             <tr>
               <td
-                colSpan="11"
+                colSpan="12"
                 className="tc pa5 silver f4"
               >
                 No records found

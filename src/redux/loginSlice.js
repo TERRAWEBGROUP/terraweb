@@ -9,6 +9,8 @@ const initialState = {
     sessioniduser: "",
     sessionidadmin: "",
     category: "",
+    route_id: "",
+    is_company_admin: false,
   },
 };
 
@@ -24,6 +26,8 @@ export const loginSlice = createSlice({
       state.user.sessioniduser = action.payload.sessioniduser;
       state.user.sessionidadmin = action.payload.sessionidadmin;
       state.user.category = action.payload.category;
+      state.user.route_id = action.payload.route_id || "";
+      state.user.is_company_admin = action.payload.is_company_admin === true;
 
       // state.user.tokken = action.payload[1];
 
@@ -33,6 +37,8 @@ export const loginSlice = createSlice({
       var sessioniduser = state.user.sessioniduser;
       var sessionidadmin = state.user.sessionidadmin;
       var category = state.user.category;
+      var routeId = state.user.route_id;
+      var isCompanyAdmin = state.user.is_company_admin;
 
       // var tokkenid = state.user.tokken;
       Cookies.set("sessioniduser", sessioniduser, {
@@ -44,6 +50,16 @@ export const loginSlice = createSlice({
       Cookies.set("sessiontype", category, {
         expires: inHalfADay,
       });
+      Cookies.set("iscompanyadmin", String(isCompanyAdmin === true), {
+        expires: inHalfADay,
+      });
+      if (routeId) {
+        Cookies.set("route_id", String(routeId), {
+          expires: inHalfADay,
+        });
+      } else {
+        Cookies.remove("route_id");
+      }
 
       // Cookies.set("tokken", tokkenid, {
       //   expires: inHalfADay,

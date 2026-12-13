@@ -60,6 +60,42 @@
   .error {
     color: red;
   }
+
+  .success {
+    color: #1a7f37;
+    font-weight: 600;
+  }
+
+  .account-section {
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 1rem;
+    background: #fffdf8;
+  }
+
+  .account-section h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+  }
+
+  .account-section .hint {
+    margin: 0 0 0.8rem;
+    color: #666;
+    font-size: 0.85rem;
+  }
+
+  .account-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .account-fields select {
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: white;
+  }
   
   /* Divider */
   .divider {

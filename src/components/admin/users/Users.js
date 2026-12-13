@@ -1430,6 +1430,7 @@ const Users = () => {
   // ---------------------------------------------------------------------
   const [contacts, setContacts] = useState(data);
   const [profile, setProfile] = useState(null);
+  const [routes, setRoutes] = useState([]);
 
   // FIX: the Add form is now fully controlled (no refs used to read/clear
   // values), and every field it actually submits lives here - including
@@ -1446,6 +1447,7 @@ const Users = () => {
     company: "",
     category: "",
     gender: "",
+    route_id: "",
   });
 
   const [editFormData, setEditFormData] = useState({
@@ -1459,6 +1461,7 @@ const Users = () => {
     status: "",
     joined: "",
     lastactive: "",
+    route_id: "",
   });
 
   const [editContactId, setEditContactId] = useState(null);
@@ -1606,6 +1609,30 @@ const Users = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Collection routes for assigning farmers/clerks to a route. Admins always
+  // have access; a 403 simply leaves the route dropdown empty.
+  useEffect(() => {
+    const adminCookie = Cookies.get("sessionidadmin");
+    if (!adminCookie) return undefined;
+
+    let cancelled = false;
+
+    fetch("https://api.terraweb.africa/hr/routes", {
+      headers: { "x-user-id": adminCookie },
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        if (!cancelled && payload && Array.isArray(payload.data)) {
+          setRoutes(payload.data);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Success/Error messages auto-hide after 8 seconds
   useEffect(() => {
     if (success || foundErrAdd || successAdd) {
@@ -1706,6 +1733,7 @@ const Users = () => {
       company: prev.company,
       category: "",
       gender: "",
+      route_id: "",
     }));
   };
 
@@ -1759,6 +1787,7 @@ const Users = () => {
       category: addFormData.category,
       phone: addFormData.phone,
       gender: addFormData.gender,
+      route_id: addFormData.route_id,
     };
 
     // FIX: validation now checks real, sane thresholds instead of an
@@ -1806,6 +1835,7 @@ const Users = () => {
         category: newContact.category,
         phone: newContact.phone,
         gender: newContact.gender,
+        route_id: newContact.route_id ? Number(newContact.route_id) : null,
       }),
     })
       .then(async (response) => {
@@ -1874,6 +1904,7 @@ const Users = () => {
       status: contact.status || "",
       joined: contact.joined || "",
       lastactive: contact.lastactive || "",
+      route_id: contact.route_id ? String(contact.route_id) : "",
     });
   };
 
@@ -1910,6 +1941,9 @@ const Users = () => {
         company: editFormData.company,
         category: editFormData.category,
         status: editFormData.status,
+        route_id: editFormData.route_id
+          ? Number(editFormData.route_id)
+          : null,
       }),
     })
       .then(async (response) => {
@@ -2928,6 +2962,7 @@ const handleSort = (column) => {
             sortDirection={sortDirection}
             handleSort={handleSort}
             companiesList={companiesList}
+            routes={routes}
           />
         </div>
       </div>
@@ -3078,6 +3113,24 @@ const handleSort = (column) => {
               {genderOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.text}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Route / village */}
+          <div>
+            <label className="b f5 db mb2">Route / village</label>
+            <select
+              name="route_id"
+              value={addFormData.route_id}
+              onChange={handleAddFormChange}
+            >
+              <option value="">No route</option>
+              {routes.map((route) => (
+                <option key={route.id} value={route.id}>
+                  {route.name}
+                  {route.village ? " — " + route.village : ""}
                 </option>
               ))}
             </select>

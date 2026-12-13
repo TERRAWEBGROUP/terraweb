@@ -295,6 +295,16 @@ const EditableRow = ({
         {editFormData?.companyname}
       </td>
 
+      {/* Route / village */}
+      <td className="pa2 nowrap">
+        <span className="dark-gray">
+          {editFormData?.route_name
+            ? editFormData.route_name +
+              (editFormData.village ? " · " + editFormData.village : "")
+            : "—"}
+        </span>
+      </td>
+
       {/* Full Name */}
       <td className="pa2 nowrap">
         <input

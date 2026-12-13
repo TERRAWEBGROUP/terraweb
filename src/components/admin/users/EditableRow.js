@@ -179,6 +179,7 @@ const EditableRow = ({
   handleCancelClick,
   isLoadingSave,
   companiesList = [],
+  routes = [],
 }) => {
   return (
     <tr className="bg-washed-yellow bb b--gold">
@@ -254,9 +255,27 @@ const EditableRow = ({
         </select>
       </td>
 
-      {/* Category */}
-      <td className="pa2 tc nowrap">
+      {/* Route / village */}
+      <td className="pa2 nowrap">
         <select
+          name="route_id"
+          value={editFormData?.route_id || ""}
+          onChange={handleEditFormChange}
+          className="pa2 ba b--light-gray br2 bg-white"
+          style={{ minWidth: "160px" }}
+        >
+          <option value="">No route</option>
+          {routes.map((route) => (
+            <option key={route.id} value={route.id}>
+              {route.name}
+              {route.village ? " — " + route.village : ""}
+            </option>
+          ))}
+        </select>
+      </td>
+
+      {/* Category */}
+      <td className="pa2 tc nowrap">        <select
           name="category"
           value={editFormData?.category || ""}
           onChange={handleEditFormChange}

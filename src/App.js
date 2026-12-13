@@ -168,12 +168,24 @@ function App() {
       isClerk = false;
       loginStatus = "isUser";
     } else if (sessiontype === "Clerk") {
+      const companyAdmin =
+        String(Cookies.get("iscompanyadmin") || "").toLowerCase() === "true";
+
       isTwAdmin = false;
 
-      isAdmin = false;
-      isUser = false;
-      isClerk = true;
-      loginStatus = "isClerk";
+      if (companyAdmin) {
+        // The company's main account manages the company: full admin UI,
+        // scoped to the company by the backend.
+        isAdmin = true;
+        isUser = false;
+        isClerk = false;
+        loginStatus = "isAdmin";
+      } else {
+        isAdmin = false;
+        isUser = false;
+        isClerk = true;
+        loginStatus = "isClerk";
+      }
     } else if (sessiontype === "Admin") {
       isTwAdmin = false;
 

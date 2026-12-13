@@ -30,6 +30,7 @@ const EMPLOYEE_EMPTY = {
   address: "",
   department_id: "",
   station_id: "",
+  route_id: "",
   job_title: "",
   employment_type: "permanent",
   date_hired: "",
@@ -60,7 +61,7 @@ function employeeLabel(employee) {
 }
 
 function EmployeeForm(props) {
-  const { employee, departments, stations, onClose, onSaved } = props;
+  const { employee, departments, stations, routes, onClose, onSaved } = props;
   const [form, setForm] = useState(EMPLOYEE_EMPTY);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -76,6 +77,7 @@ function EmployeeForm(props) {
       ...employee,
       department_id: employee.department_id ? String(employee.department_id) : "",
       station_id: employee.station_id ? String(employee.station_id) : "",
+      route_id: employee.route_id ? String(employee.route_id) : "",
       user_id: employee.user_id ? String(employee.user_id) : "",
       date_of_birth: employee.date_of_birth ? String(employee.date_of_birth).slice(0, 10) : "",
       date_hired: employee.date_hired ? String(employee.date_hired).slice(0, 10) : "",
@@ -101,6 +103,7 @@ function EmployeeForm(props) {
       ...form,
       department_id: idValue(form.department_id),
       station_id: idValue(form.station_id),
+      route_id: idValue(form.route_id),
       user_id: idValue(form.user_id),
       is_driver: !!form.is_driver,
     };
@@ -158,6 +161,14 @@ function EmployeeForm(props) {
               <option value="">No station</option>
               {stations.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}{s.location ? " — " + s.location : ""}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Route" hint="Drivers and field staff are dispatched on this route.">
+            <select value={form.route_id} onChange={(e) => set("route_id", e.target.value)}>
+              <option value="">No route</option>
+              {routes.map((r) => (
+                <option key={r.id} value={r.id}>{r.name}{r.village ? " — " + r.village : ""}</option>
               ))}
             </select>
           </Field>
@@ -1315,6 +1326,413 @@ function LeavePanel(props) {
   );
 }
 
+const ROUTE_EMPTY = {
+  name: "",
+  code: "",
+  village: "",
+  ward: "",
+  subcounty: "",
+  county: "",
+  description: "",
+  status: "active",
+};
+
+function RoutesPanel(props) {
+  const { routes, role, reload, notify } = props;
+  const operator = can(role, "operator");
+  const manager = can(role, "manager");
+  const rows = (routes.data && routes.data.data) || [];
+  const [editing, setEditing] = useState(null); // null closed; {} add; {row} edit
+  const [form, setForm] = useState(ROUTE_EMPTY);
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  function open(row) {
+    setEditing(row ? { row } : {});
+    setForm(row ? { ...ROUTE_EMPTY, ...row } : ROUTE_EMPTY);
+    setError(null);
+  }
+
+  function set(key, value) {
+    setForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    setError(null);
+    if (!form.name.trim()) {
+      setError("Route name is required.");
+      return;
+    }
+    setSaving(true);
+    const body = {
+      name: form.name,
+      code: form.code,
+      village: form.village,
+      ward: form.ward,
+      subcounty: form.subcounty,
+      county: form.county,
+      description: form.description,
+      status: form.status,
+    };
+    try {
+      if (editing.row) {
+        await api("/hr/routes/" + editing.row.id, { method: "PATCH", body });
+        notify("Route updated.");
+      } else {
+        await api("/hr/routes", { method: "POST", body });
+        notify("Route created.");
+      }
+      setEditing(null);
+      reload();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove(row) {
+    if (!window.confirm('Delete route "' + row.name + '"? Staff and records must be reassigned first.')) return;
+    try {
+      await api("/hr/routes/" + row.id, { method: "DELETE" });
+      notify("Route deleted.");
+      reload();
+    } catch (err) {
+      notify(err.message, "error");
+    }
+  }
+
+  return (
+    <div>
+      <SectionHeader
+        title="Routes & villages"
+        subtitle="Each route represents the village or collection area covered by a clerk. Harvest records inherit the route and village."
+        actions={operator ? (
+          <button type="button" className="twm-btn" onClick={() => open(null)}>Add route</button>
+        ) : null}
+      />
+
+      {routes.error ? <Alert>{routes.error}</Alert> : null}
+
+      <Card>
+        <Table
+          rows={rows}
+          empty="No routes yet. Add the collection routes your clerks cover."
+          columns={[
+            {
+              key: "name",
+              label: "Route",
+              render: (row) => (
+                <span>
+                  <span className="twm-cell-main">{row.name}</span>
+                  <span className="twm-cell-sub">
+                    {[row.code, row.village || "No village"].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+              ),
+            },
+            { key: "ward", label: "Ward", render: (row) => row.ward || "—" },
+            { key: "clerk_count", label: "Clerks", align: "center", render: (row) => row.clerk_count || 0 },
+            { key: "farmer_count", label: "Farmers", align: "center", render: (row) => row.farmer_count || 0 },
+            { key: "record_count", label: "Records", align: "center", render: (row) => row.record_count || 0 },
+            { key: "total_weight", label: "Harvested", align: "right", render: (row) => fmtQty(row.total_weight) },
+            { key: "status", label: "Status", render: (row) => <Badge value={row.status} /> },
+            {
+              key: "actions",
+              label: "",
+              align: "right",
+              render: (row) => (
+                <div className="twm-actions" style={{ justifyContent: "flex-end" }}>
+                  {operator ? (
+                    <button type="button" className="twm-btn twm-btn-ghost twm-btn-sm" onClick={() => open(row)}>Edit</button>
+                  ) : null}
+                  {manager ? (
+                    <button type="button" className="twm-btn twm-btn-danger twm-btn-sm" onClick={() => remove(row)}>Delete</button>
+                  ) : null}
+                </div>
+              ),
+            },
+          ]}
+        />
+      </Card>
+
+      {editing ? (
+        <ModalBox
+          open
+          wide
+          title={editing.row ? "Edit route" : "Add route"}
+          subtitle="Routes separate data by village so harvest totals can be reported per route."
+          onClose={() => setEditing(null)}
+          footer={
+            <>
+              <button type="button" className="twm-btn twm-btn-ghost" onClick={() => setEditing(null)}>Cancel</button>
+              <button type="submit" form="route-form" className="twm-btn" disabled={saving}>
+                {saving ? "Saving…" : "Save route"}
+              </button>
+            </>
+          }
+        >
+          <form id="route-form" onSubmit={submit}>
+            <Alert>{error}</Alert>
+            <FormGrid>
+              <Field label="Route name" required>
+                <input value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Gatamura East" />
+              </Field>
+              <Field label="Route code" hint="Short code used on reports, e.g. GT-E.">
+                <input value={form.code} onChange={(e) => set("code", e.target.value)} placeholder="GT-E" />
+              </Field>
+              <Field label="Village">
+                <input value={form.village} onChange={(e) => set("village", e.target.value)} placeholder="Village name" />
+              </Field>
+              <Field label="Ward">
+                <input value={form.ward} onChange={(e) => set("ward", e.target.value)} />
+              </Field>
+              <Field label="Sub-county">
+                <input value={form.subcounty} onChange={(e) => set("subcounty", e.target.value)} />
+              </Field>
+              <Field label="County">
+                <input value={form.county} onChange={(e) => set("county", e.target.value)} />
+              </Field>
+              <Field label="Status">
+                <select value={form.status} onChange={(e) => set("status", e.target.value)}>
+                  <option value="active">Active</option>
+                  <option value="inactive">Inactive</option>
+                </select>
+              </Field>
+              <Field label="Description" wide>
+                <textarea value={form.description} onChange={(e) => set("description", e.target.value)} />
+              </Field>
+            </FormGrid>
+          </form>
+        </ModalBox>
+      ) : null}
+    </div>
+  );
+}
+
+const CLERK_EMPTY = {
+  fullname: "",
+  email: "",
+  username: "",
+  phone: "",
+  gender: "",
+  route_id: "",
+  password: "",
+};
+
+function ClerksPanel(props) {
+  const { routes, role, notify } = props;
+  const operator = can(role, "operator");
+  const [filters, setFilters] = useState({ q: "", route_id: "", status: "" });
+  const debouncedQ = useDebounced(filters.q);
+  const listPath =
+    "/hr/clerks" +
+    buildQuery({ q: debouncedQ, route_id: filters.route_id, status: filters.status });
+  const clerks = useApi(listPath);
+  const [formOpen, setFormOpen] = useState(false);
+  const [form, setForm] = useState(CLERK_EMPTY);
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [credentials, setCredentials] = useState(null);
+
+  const rows = (clerks.data && clerks.data.data) || [];
+
+  function set(key, value) {
+    setForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  async function submit(event) {
+    event.preventDefault();
+    setError(null);
+    if (!form.fullname.trim()) return setError("Full name is required.");
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) return setError("A valid email is required.");
+    setSaving(true);
+    try {
+      const created = await api("/hr/clerks", {
+        method: "POST",
+        body: {
+          fullname: form.fullname,
+          email: form.email,
+          username: form.username,
+          phone: form.phone,
+          gender: form.gender,
+          route_id: idValue(form.route_id),
+          password: form.password,
+        },
+      });
+      setFormOpen(false);
+      setForm(CLERK_EMPTY);
+      setCredentials({
+        email: created.data && created.data.email,
+        password: created.temporary_password,
+      });
+      notify("Clerk account created.");
+      clerks.reload();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function updateClerk(row, patch) {
+    try {
+      await api("/hr/clerks/" + row.id, { method: "PATCH", body: patch });
+      notify("Field staff updated.");
+      clerks.reload();
+    } catch (err) {
+      notify(err.message, "error");
+    }
+  }
+
+  return (
+    <div>
+      <SectionHeader
+        title="Field staff (clerks)"
+        subtitle="Clerks collect harvest data for a route. Assign each clerk to the route they cover."
+        actions={operator ? (
+          <button type="button" className="twm-btn" onClick={() => { setError(null); setForm(CLERK_EMPTY); setFormOpen(true); }}>
+            Add clerk
+          </button>
+        ) : null}
+      />
+
+      {credentials ? (
+        <Alert type="success" onClose={() => setCredentials(null)}>
+          Clerk account created{credentials.email ? " for " + credentials.email : ""}.
+          {credentials.password ? " Temporary password: " + credentials.password : " Password set by you."}
+          {" "}Share it securely; it will not be shown again.
+        </Alert>
+      ) : null}
+
+      <Card>
+        <div className="twm-toolbar">
+          <Field label="Search">
+            <input
+              value={filters.q}
+              onChange={(e) => setFilters({ ...filters, q: e.target.value })}
+              placeholder="Name, email or phone"
+            />
+          </Field>
+          <Field label="Route">
+            <select value={filters.route_id} onChange={(e) => setFilters({ ...filters, route_id: e.target.value })}>
+              <option value="">All routes</option>
+              <option value="unassigned">Unassigned</option>
+              {routes.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+            </select>
+          </Field>
+          <Field label="Status">
+            <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+              <option value="pending">Pending</option>
+            </select>
+          </Field>
+        </div>
+
+        {clerks.loading ? <Spinner /> : null}
+        {clerks.error ? <Alert>{clerks.error}</Alert> : null}
+
+        <Table
+          rows={rows}
+          empty="No clerks match these filters."
+          columns={[
+            {
+              key: "fullname",
+              label: "Clerk",
+              render: (row) => (
+                <span>
+                  <span className="twm-cell-main">{row.fullname}</span>
+                  <span className="twm-cell-sub">{row.email || row.phone || "No contact"}</span>
+                </span>
+              ),
+            },
+            {
+              key: "route_id",
+              label: "Route",
+              render: (row) => operator ? (
+                <select
+                  value={row.route_id || ""}
+                  onChange={(e) => updateClerk(row, { route_id: e.target.value ? Number(e.target.value) : null })}
+                >
+                  <option value="">Unassigned</option>
+                  {routes.map((r) => <option key={r.id} value={r.id}>{r.name}{r.village ? " — " + r.village : ""}</option>)}
+                </select>
+              ) : (row.route_name || "Unassigned"),
+            },
+            {
+              key: "status",
+              label: "Status",
+              render: (row) => operator ? (
+                <select value={row.status || "active"} onChange={(e) => updateClerk(row, { status: e.target.value })}>
+                  <option value="active">Active</option>
+                  <option value="suspended">Suspended</option>
+                  <option value="pending">Pending</option>
+                </select>
+              ) : <Badge value={row.status} />,
+            },
+            { key: "joined", label: "Joined", render: (row) => fmtDate(row.joined) },
+          ]}
+        />
+      </Card>
+
+      {formOpen ? (
+        <ModalBox
+          open
+          wide
+          title="Add clerk"
+          subtitle="Creates a dashboard login for a field clerk and assigns their route."
+          onClose={() => setFormOpen(false)}
+          footer={
+            <>
+              <button type="button" className="twm-btn twm-btn-ghost" onClick={() => setFormOpen(false)}>Cancel</button>
+              <button type="submit" form="clerk-form" className="twm-btn" disabled={saving}>
+                {saving ? "Creating…" : "Create clerk"}
+              </button>
+            </>
+          }
+        >
+          <form id="clerk-form" onSubmit={submit}>
+            <Alert>{error}</Alert>
+            <FormGrid>
+              <Field label="Full name" required>
+                <input value={form.fullname} onChange={(e) => set("fullname", e.target.value)} />
+              </Field>
+              <Field label="Email" required>
+                <input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} />
+              </Field>
+              <Field label="Username" hint="Defaults to the email name.">
+                <input value={form.username} onChange={(e) => set("username", e.target.value)} />
+              </Field>
+              <Field label="Phone">
+                <input value={form.phone} onChange={(e) => set("phone", e.target.value)} />
+              </Field>
+              <Field label="Gender">
+                <select value={form.gender} onChange={(e) => set("gender", e.target.value)}>
+                  <option value="">Not set</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </Field>
+              <Field label="Route">
+                <select value={form.route_id} onChange={(e) => set("route_id", e.target.value)}>
+                  <option value="">Unassigned</option>
+                  {routes.map((r) => <option key={r.id} value={r.id}>{r.name}{r.village ? " — " + r.village : ""}</option>)}
+                </select>
+              </Field>
+              <Field label="Password" hint="Leave blank to generate a temporary password.">
+                <input value={form.password} onChange={(e) => set("password", e.target.value)} />
+              </Field>
+            </FormGrid>
+          </form>
+        </ModalBox>
+      ) : null}
+    </div>
+  );
+}
+
 export default function HRModule(props) {
   const { me, role } = props;
   const [tab, setTab] = useState("employees");
@@ -1323,6 +1741,7 @@ export default function HRModule(props) {
 
   const departments = useApi("/hr/departments");
   const stations = useApi("/hr/stations");
+  const routes = useApi("/hr/routes");
   const employees = useApi("/hr/employees?limit=200");
 
   const [filters, setFilters] = useState({ q: "", department_id: "", station_id: "", status: "" });
@@ -1360,6 +1779,7 @@ export default function HRModule(props) {
   function reloadAll() {
     departments.reload();
     stations.reload();
+    routes.reload();
     employees.reload();
     employeeList.reload();
   }
@@ -1377,13 +1797,14 @@ export default function HRModule(props) {
 
   const departmentRows = (departments.data && departments.data.data) || [];
   const stationRows = (stations.data && stations.data.data) || [];
+  const routeRows = (routes.data && routes.data.data) || [];
   const employeeRows = (employees.data && employees.data.data) || [];
 
   return (
     <div>
       <SectionHeader
         title="Human Resources"
-        subtitle="Employee register, attendance, leave and equipment held by staff."
+        subtitle="Employee register, field clerks, collection routes, attendance, leave and equipment."
         actions={
           operator ? (
             <button
@@ -1408,6 +1829,8 @@ export default function HRModule(props) {
         onChange={(key) => { setTab(key); setPage(1); }}
         tabs={[
           { key: "employees", label: "Employees" },
+          { key: "clerks", label: "Field staff" },
+          { key: "routes", label: "Routes & villages" },
           { key: "attendance", label: "Attendance" },
           { key: "leave", label: "Leave" },
           { key: "org", label: "Departments & stations" },
@@ -1464,6 +1887,13 @@ export default function HRModule(props) {
               },
               { key: "department_name", label: "Department", render: (row) => row.department_name || "—" },
               { key: "station_name", label: "Station", render: (row) => row.station_name || "—" },
+              {
+                key: "route_name",
+                label: "Route",
+                render: (row) => row.route_name
+                  ? <span>{row.route_name}<span className="twm-cell-sub">{row.route_village || "No village"}</span></span>
+                  : "—",
+              },
               { key: "phone", label: "Phone", render: (row) => row.phone || "—" },
               { key: "status", label: "Status", render: (row) => <Badge value={row.status} /> },
               {
@@ -1505,6 +1935,14 @@ export default function HRModule(props) {
         </Card>
       ) : null}
 
+      {tab === "clerks" ? (
+        <ClerksPanel routes={routeRows} role={role} notify={notify} />
+      ) : null}
+
+      {tab === "routes" ? (
+        <RoutesPanel routes={routes} role={role} reload={reloadAll} notify={notify} />
+      ) : null}
+
       {tab === "attendance" ? (
         <AttendancePanel employees={employeeRows} role={role} notify={notify} />
       ) : null}
@@ -1528,6 +1966,7 @@ export default function HRModule(props) {
           employee={editing}
           departments={departmentRows}
           stations={stationRows}
+          routes={routeRows}
           onClose={() => setFormOpen(false)}
           onSaved={(message) => {
             setFormOpen(false);

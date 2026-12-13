@@ -189,9 +189,21 @@ import "./AddCompaniesPage.css"; // custom CSS file
 const AddCompaniesPage = () => {
    const adminid = Cookies.get("sessionidadmin") || "";
   const [companies, setCompanies] = useState([]);
-  const [form, setForm] = useState({ adminid:adminid?adminid:"", name: "", location: "", industry: "" });
+  const [form, setForm] = useState({
+    adminid: adminid ? adminid : "",
+    name: "",
+    location: "",
+    industry: "",
+    mainFullname: "",
+    mainUsername: "",
+    mainEmail: "",
+    mainPhone: "",
+    mainPassword: "",
+    mainGender: "",
+  });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
  
   
 
@@ -211,19 +223,94 @@ const AddCompaniesPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError(null);
+    setSuccess(null);
+
+    const accountFields = [
+      form.mainFullname,
+      form.mainUsername,
+      form.mainEmail,
+      form.mainPhone,
+      form.mainPassword,
+      form.mainGender,
+    ].map((value) => String(value || "").trim());
+
+    const hasAccount = accountFields.some(Boolean);
+
+    if (hasAccount) {
+      if (
+        !form.mainFullname.trim() ||
+        !form.mainUsername.trim() ||
+        !form.mainEmail.trim() ||
+        !form.mainPhone.trim() ||
+        !form.mainPassword.trim()
+      ) {
+        setError(
+          "To create the main account, fill its full name, username, email, phone and password."
+        );
+        return;
+      }
+      if (form.mainPassword.trim().length < 8) {
+        setError("The main account password must be at least 8 characters.");
+        return;
+      }
+    }
+
     try {
       setIsLoading(true);
-      setError(null);
+
+      const payload = {
+        adminid: form.adminid,
+        name: form.name,
+        location: form.location,
+        industry: form.industry,
+      };
+
+      if (hasAccount) {
+        payload.main_account = {
+          fullname: form.mainFullname,
+          username: form.mainUsername,
+          email: form.mainEmail,
+          phone: form.mainPhone,
+          password: form.mainPassword,
+          gender: form.mainGender || null,
+        };
+      }
+
       const res = await fetch("https://api.terraweb.africa/addcompany", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error("Server error");
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(
+          (data && typeof data === "string" && data) || "Server error"
+        );
+      }
+
       await fetchCompanies();
-      setForm({ name: "", location: "", industry: "" });
+
+      setSuccess(
+        hasAccount
+          ? `Company added. Main account created for ${form.mainEmail} — the owner can now sign in.`
+          : "Company added."
+      );
+
+      setForm((prev) => ({
+        ...prev,
+        name: "",
+        location: "",
+        industry: "",
+        mainFullname: "",
+        mainUsername: "",
+        mainEmail: "",
+        mainPhone: "",
+        mainPassword: "",
+        mainGender: "",
+      }));
     } catch (err) {
-      setError("Failed to add company.");
+      setError(err.message || "Failed to add company.");
     } finally {
       setIsLoading(false);
     }
@@ -310,10 +397,73 @@ const AddCompaniesPage = () => {
               onChange={(e) => setForm({ ...form, industry: e.target.value })}
               required
             />
+
+            <div className="account-section">
+              <h3>Company main account (optional)</h3>
+              <p className="hint">
+                This account owns the company: it sees all company data and can
+                manage only its own users. Leave blank to add the account later.
+              </p>
+
+              <div className="account-fields">
+                <input
+                  type="text"
+                  placeholder="Full name"
+                  value={form.mainFullname}
+                  onChange={(e) =>
+                    setForm({ ...form, mainFullname: e.target.value })
+                  }
+                />
+                <input
+                  type="text"
+                  placeholder="Username"
+                  value={form.mainUsername}
+                  onChange={(e) =>
+                    setForm({ ...form, mainUsername: e.target.value })
+                  }
+                />
+                <input
+                  type="email"
+                  placeholder="Email"
+                  value={form.mainEmail}
+                  onChange={(e) =>
+                    setForm({ ...form, mainEmail: e.target.value })
+                  }
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone"
+                  value={form.mainPhone}
+                  onChange={(e) =>
+                    setForm({ ...form, mainPhone: e.target.value })
+                  }
+                />
+                <input
+                  type="text"
+                  placeholder="Password (min 8 characters)"
+                  value={form.mainPassword}
+                  onChange={(e) =>
+                    setForm({ ...form, mainPassword: e.target.value })
+                  }
+                />
+                <select
+                  value={form.mainGender}
+                  onChange={(e) =>
+                    setForm({ ...form, mainGender: e.target.value })
+                  }
+                >
+                  <option value="">Gender (optional)</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+            </div>
+
             <button type="submit"className="w5 center br-pill pa4">
               {isLoading ? <ImSpinner2 className="spinner" /> : "Add Company"}
             </button>
             {error && <p className="error">{error}</p>}
+            {success && <p className="success">{success}</p>}
           </form>
         </div>
 

@@ -4536,6 +4536,8 @@ const Records = () => {
   const [foundUsers, setFoundUsers] = useState();
 
   const [contacts, setContacts] = useState(data);
+  const [routes, setRoutes] = useState([]);
+  const [routeFilter, setRouteFilter] = useState("");
   const [addFormData, setAddFormData] = useState({
     id: "",
     fullname: "",
@@ -4546,6 +4548,7 @@ const Records = () => {
     daterecorded: "",
     company: "",
     weight: "",
+    route_id: "",
   });
 
   const [editFormData, setEditFormData] = useState({
@@ -5859,6 +5862,35 @@ const companyOptions = React.useMemo(() => {
     fetchProfile();
   }, []);
 
+  // Collection routes for this company, used by the route filter and the
+  // "Add record" form. Admins always have access; a 403 just means the
+  // signed-in account cannot manage routes, so the page falls back to "all".
+  useEffect(() => {
+    const adminCookie = Cookies.get("sessionidadmin");
+    if (!adminCookie) return undefined;
+
+    let cancelled = false;
+
+    fetch("https://api.terraweb.africa/hr/routes", {
+      headers: { "x-user-id": adminCookie },
+    })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (payload) {
+        if (!cancelled && payload && Array.isArray(payload.data)) {
+          setRoutes(payload.data);
+        }
+      })
+      .catch(function () {
+        // Route list is optional here; keep the page usable without it.
+      });
+
+    return function () {
+      cancelled = true;
+    };
+  }, []);
+
   // timer for success and error message
   // Success/Error auto-hide after 8 seconds
   useEffect(() => {
@@ -6224,6 +6256,7 @@ const companyOptions = React.useMemo(() => {
       producttype: addFormData.producttype,
       weight: addFormData.weight,
       fullname: addFormData.fullname,
+      route_id: addFormData.route_id,
     };
 
     if (
@@ -6247,6 +6280,7 @@ const companyOptions = React.useMemo(() => {
             weight: newContact.weight,
             fullname: newContact.fullname,
             companyname: newContact.companyname,
+            route_id: newContact.route_id ? Number(newContact.route_id) : null,
           }),
         })
           .then(async (response) => {
@@ -6275,6 +6309,7 @@ const companyOptions = React.useMemo(() => {
               daterecorded: "",
               company: prev.company,
               weight: "",
+              route_id: "",
             }));
 
             // refresh records (no delay needed)
@@ -6485,6 +6520,8 @@ const handleEditFormSubmit = (event) => {
       weight: contact.weight,
       fullname: contact.fullname,
       daterecorded: contact.daterecorded,
+      route_name: contact.route_name,
+      village: contact.village,
     };
 
     setEditFormData(formValues);
@@ -6697,12 +6734,16 @@ const handleEditFormSubmit = (event) => {
     const firstName = names[0] || "";
     const lastName = names.slice(1).join(" ") || "";
     const company = foundFarmer.data.company
+    const route_id = foundFarmer.data.route_id
+      ? String(foundFarmer.data.route_id)
+      : "";
 
     setAddFormData((prev) => ({
       ...prev,
       firstName,
       lastName,
-      fullname, company
+      fullname, company,
+      route_id: route_id || prev.route_id,
     }));
 
     clearFoundFarmer();
@@ -7569,9 +7610,16 @@ const handleDownloadTable = async () => {
         c.fullname?.toLowerCase().includes(q) ||
         c.farmerid?.toLowerCase().includes(q) ||
         c.producttype?.toLowerCase().includes(q) ||
-        c.company?.toLowerCase().includes(q);
+        c.company?.toLowerCase().includes(q) ||
+        c.route_name?.toLowerCase().includes(q) ||
+        c.village?.toLowerCase().includes(q);
 
       if (!matchesSearch) return false;
+
+      // ROUTE / VILLAGE
+      if (routeFilter && String(c.route_id || "") !== String(routeFilter)) {
+        return false;
+      }
 
       // VIEW MODE
       if (viewMode === "approved") {
@@ -7676,6 +7724,26 @@ const handleDownloadTable = async () => {
   );
 
   const summary = getSummary(filteredRecords);
+
+  // Village-level harvest totals for the records currently in view.
+  const routeSummary = (() => {
+    const groups = new Map();
+    filteredRecords.forEach((record) => {
+      const key = record.route_id ? String(record.route_id) : "unassigned";
+      const entry = groups.get(key) || {
+        key,
+        name: record.route_name || "Unassigned",
+        village: record.village || "",
+        records: 0,
+        weight: 0,
+      };
+      entry.records += 1;
+      entry.weight += Number(record.weight || 0);
+      if (!entry.village && record.village) entry.village = record.village;
+      groups.set(key, entry);
+    });
+    return Array.from(groups.values()).sort((a, b) => b.weight - a.weight);
+  })();
 
   const handleSort = (column) => {
     if (sortColumn === column) {
@@ -7954,6 +8022,28 @@ const handleDownloadTable = async () => {
                   viewMode={viewMode}
                   setViewMode={setViewMode}
                 />
+
+                {routes.length > 0 && (
+                  <div className="mt2">
+                    <label className="f6 b db mb1">Route / village</label>
+                    <select
+                      value={routeFilter}
+                      onChange={(event) => {
+                        setRouteFilter(event.target.value);
+                        setCurrentPage(1);
+                      }}
+                      className="pa2 br2 ba b--light-gray bg-white f5"
+                    >
+                      <option value="">All routes</option>
+                      {routes.map((route) => (
+                        <option key={route.id} value={route.id}>
+                          {route.name}
+                          {route.village ? " — " + route.village : ""}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </div>
     
               {/* Bulk Actions */}
@@ -8005,6 +8095,31 @@ const handleDownloadTable = async () => {
             </div>
     
           </div>
+
+          {routeSummary.length > 0 && (
+            <div className="bg-white br3 shadow-2 pa3 mb3">
+              <div className="flex justify-between items-center mb2">
+                <h3 className="f4 b gold ma0">Harvest by route / village</h3>
+                <span className="f6 gray">{filteredRecords.length} records in view</span>
+              </div>
+              <div className="flex flex-wrap">
+                {routeSummary.map((row) => (
+                  <div
+                    key={row.key}
+                    className="ba b--light-gray br2 pa2 ma1"
+                    style={{ minWidth: "180px" }}
+                  >
+                    <div className="fw6 f5">{row.name}</div>
+                    {row.village && <div className="f6 gray">{row.village}</div>}
+                    <div className="f6 mt1">
+                      <b>{row.records}</b> records ·{" "}
+                      <b>{Number(row.weight).toFixed(2)}</b> kg
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
     
           <div className="records-table-wrapper">
     
@@ -8185,6 +8300,21 @@ const handleDownloadTable = async () => {
                             {foundFarmer.data.company}
                           </span>
                         </div>
+                        <div className="lookup-row">
+                          <span className="lookup-label">
+                            Route / village
+                          </span>
+    
+                          <span className="lookup-value">
+                            {foundFarmer.data.route_name
+                              ? foundFarmer.data.route_name +
+                                (foundFarmer.data.route_village || foundFarmer.data.village
+                                  ? " — " +
+                                    (foundFarmer.data.route_village || foundFarmer.data.village)
+                                  : "")
+                              : "Not assigned"}
+                          </span>
+                        </div>
                       </div>
     
                       <div className="lookup-actions">
@@ -8279,6 +8409,27 @@ const handleDownloadTable = async () => {
                   placeholder="Enter weight"
                   onChange={handleAddFormChange}
                 />
+              </div>
+
+              {/* Route / village */}
+              <div>
+                <label className="b f5 db mb2">Route / village</label>
+                <select
+                  name="route_id"
+                  value={addFormData.route_id}
+                  onChange={handleAddFormChange}
+                >
+                  <option value="">No route</option>
+                  {routes.map((route) => (
+                    <option key={route.id} value={route.id}>
+                      {route.name}
+                      {route.village ? " — " + route.village : ""}
+                    </option>
+                  ))}
+                </select>
+                <span className="f6 gray db mt1">
+                  Set automatically from the farmer when known.
+                </span>
               </div>
             </div>
     

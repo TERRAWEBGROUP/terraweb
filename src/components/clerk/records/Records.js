@@ -5864,6 +5864,8 @@ const handleEditFormSubmit = (event) => {
       weight: contact.weight,
       fullname: contact.fullname,
       daterecorded: contact.daterecorded,
+      route_name: contact.route_name,
+      village: contact.village,
     };
 
     setEditFormData(formValues);
@@ -6948,7 +6950,9 @@ const handleDownloadTable = async () => {
         c.fullname?.toLowerCase().includes(q) ||
         c.farmerid?.toLowerCase().includes(q) ||
         c.producttype?.toLowerCase().includes(q) ||
-        c.company?.toLowerCase().includes(q);
+        c.company?.toLowerCase().includes(q) ||
+        c.route_name?.toLowerCase().includes(q) ||
+        c.village?.toLowerCase().includes(q);
 
       if (!matchesSearch) return false;
 

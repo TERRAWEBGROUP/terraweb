@@ -136,6 +136,20 @@ const ReadOnlyRow = ({
       {/* Company */}
       <td className="pa2 nowrap">{contact.company}</td>
 
+      {/* Route / village */}
+      <td className="pa2 nowrap">
+        {contact.route_name ? (
+          <span>
+            {contact.route_name}
+            {contact.route_village && (
+              <span className="f6 gray"> · {contact.route_village}</span>
+            )}
+          </span>
+        ) : (
+          <span className="gray">—</span>
+        )}
+      </td>
+
       {/* Category */}
       <td className="pa2 tc nowrap">{categoryBadge()}</td>
 

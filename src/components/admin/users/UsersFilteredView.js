@@ -35,6 +35,7 @@ const UsersFilteredView = ({
   handleSort,
 
   companiesList = [],
+  routes = [],
 }) => {
   const renderSortIcon = (column) => {
     if (sortColumn !== column) return " ↕";
@@ -106,6 +107,13 @@ const UsersFilteredView = ({
             </th>
 
             <th
+              className="pa3 tl nowrap pointer bb b--black-10 f2 fw5"
+              onClick={() => handleSort?.("route_name")}
+            >
+              Route / Village{renderSortIcon("route_name")}
+            </th>
+
+            <th
               className="pa3 tc nowrap pointer bb b--black-10 f2 fw5"
               onClick={() => handleSort?.("category")}
             >
@@ -150,6 +158,7 @@ const UsersFilteredView = ({
                     isLoadingSave={isLoadingSave}
                   companiesList={companiesList}
   // canEditCompany={true}  // false for normal admins/clerks
+                    routes={routes}
                   />
                 ) : (
                   <ReadOnlyRow
@@ -165,7 +174,7 @@ const UsersFilteredView = ({
             ))
           ) : (
             <tr>
-              <td colSpan="12" className="tc pa5 silver f4">
+              <td colSpan="13" className="tc pa5 silver f4">
                 No users found
               </td>
             </tr>
