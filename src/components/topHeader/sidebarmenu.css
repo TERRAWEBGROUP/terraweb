@@ -155,12 +155,10 @@
 
   /* Move the page content and footer clear of the fixed sidebar. Using
      width:auto keeps the full-width sections from overflowing once their
-     left margin is added. */
-  body.tw-has-sidebar .Ap > section {
-    width: auto;
-    margin-left: 236px;
-  }
-
+     left margin is added. The landing page renders its own .tw root outside
+     a <section>, so it needs the offset too. */
+  body.tw-has-sidebar .Ap > section,
+  body.tw-has-sidebar .Ap > .tw,
   body.tw-has-sidebar .Ap > footer {
     width: auto;
     margin-left: 236px;
