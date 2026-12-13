@@ -5,11 +5,18 @@ export const API_BASE =
   process.env.REACT_APP_API_BASE || "https://api.terraweb.africa";
 
 export function sessionUserId() {
-  return (
-    Cookies.get("sessioniduser") ||
-    Cookies.get("sessionidadmin") ||
-    ""
-  );
+  // The dashboard stores NULL database ids as the literal cookie values
+  // "null"/"undefined" (js-cookie stringifies them), which the API cannot
+  // resolve. Skip those and fall back to the other session cookie.
+  const candidates = [Cookies.get("sessioniduser"), Cookies.get("sessionidadmin")];
+  for (let i = 0; i < candidates.length; i += 1) {
+    const value = candidates[i];
+    if (!value) continue;
+    const text = String(value).trim();
+    if (!text || text === "null" || text === "undefined") continue;
+    return text;
+  }
+  return "";
 }
 
 export function buildQuery(query) {
