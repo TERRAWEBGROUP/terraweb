@@ -29,19 +29,15 @@ function SidebarLink({ item, active, onOpen }) {
 export default function DashboardSidebar({ role }) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const onPortal = pathname.startsWith("/modules");
 
   // Shift the dashboard content to the right of the fixed sidebar. The class
   // lives on <body> so page sections and the footer move together without
-  // changing every route wrapper.
+  // changing every route wrapper. This also applies on the Operations route,
+  // so the sidebar stays available while working inside the portal.
   useEffect(() => {
-    if (onPortal) {
-      document.body.classList.remove("tw-has-sidebar");
-    } else {
-      document.body.classList.add("tw-has-sidebar");
-    }
+    document.body.classList.add("tw-has-sidebar");
     return () => document.body.classList.remove("tw-has-sidebar");
-  }, [onPortal]);
+  }, []);
 
   const onLogout = () => {
     Object.keys(Cookies.get()).forEach((cookieName) => {
@@ -88,8 +84,6 @@ export default function DashboardSidebar({ role }) {
     { to: "/profile", label: "My profile", icon: "fa-user-circle" },
     { to: "/contactus", label: "Contact us", icon: "fa-envelope" },
   ];
-
-  if (onPortal) return null;
 
   return (
     <aside className="tw-sidebar" aria-label="Dashboard navigation">
